@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Analytics &amp; Cashflow Reports — Personal Finance</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed-variant": "#2f3aa3",
+            "on-surface-variant": "#bbcabf",
+            "inverse-on-surface": "#2a3040",
+            "outline": "#86948a",
+            "surface-tint": "#4edea3",
+            "surface-container-highest": "#2f3445",
+            "surface-dim": "#0d1322",
+            "tertiary-fixed-dim": "#f9bd22",
+            "on-primary-fixed-variant": "#005236",
+            "on-secondary-fixed": "#000767",
+            "on-error-container": "#ffdad6",
+            "inverse-surface": "#dde2f8",
+            "background": "#0d1322",
+            "inverse-primary": "#006c49",
+            "tertiary": "#f9bd22",
+            "on-tertiary-container": "#4a3500",
+            "error-container": "#93000a",
+            "secondary": "#bdc2ff",
+            "surface": "#0d1322",
+            "on-background": "#dde2f8",
+            "surface-container-low": "#151b2b",
+            "surface-container": "#191f2f",
+            "surface-variant": "#2f3445",
+            "primary-container": "#10b981",
+            "on-surface": "#dde2f8",
+            "surface-bright": "#33394a",
+            "secondary-fixed": "#e0e0ff",
+            "on-primary-container": "#00422b",
+            "on-tertiary": "#402d00",
+            "on-secondary-container": "#a8afff",
+            "surface-container-lowest": "#080e1d",
+            "on-secondary": "#131e8c",
+            "primary": "#4edea3",
+            "secondary-container": "#2f3aa3",
+            "outline-variant": "#3c4a42",
+            "tertiary-fixed": "#ffdf9f",
+            "on-primary-fixed": "#002113",
+            "surface-container-high": "#242a3a",
+            "on-primary": "#003824",
+            "tertiary-container": "#ce9a00",
+            "primary-fixed-dim": "#4edea3",
+            "secondary-fixed-dim": "#bdc2ff",
+            "primary-fixed": "#6ffbbe",
+            "on-tertiary-fixed-variant": "#5c4300",
+            "on-error": "#690005",
+            "on-tertiary-fixed": "#261a00",
+            "error": "#ffb4ab"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "gutter": "1.25rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "title-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .glass-card {
+      background: rgba(25, 31, 47, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(221, 226, 248, 0.08);
+    }
+    .glass-pill {
+      background: rgba(25, 31, 47, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(221, 226, 248, 0.1);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen overflow-x-hidden selection:bg-primary/30 selection:text-primary">
+<!-- Atmospheric Ambient Glows -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+<div class="absolute -top-32 -left-24 w-[520px] h-[520px] rounded-full bg-primary-container/15 blur-[140px]"></div>
+<div class="absolute top-1/3 -right-32 w-[480px] h-[480px] rounded-full bg-secondary-container/20 blur-[150px]"></div>
+<div class="absolute -bottom-40 left-1/3 w-[560px] h-[560px] rounded-full bg-primary/10 blur-[160px]"></div>
+</div>
+<!-- Desktop Left Vertical Navigation Rail (72px) -->
+<aside class="hidden md:flex fixed left-0 top-0 h-screen w-[72px] z-50 flex-col items-center py-6 justify-between bg-surface-container/65 dark:bg-surface-container/65 backdrop-blur-md">
+<!-- Brand Logo Badge -->
+<a aria-label="Personal Finance App Logo Badge" class="w-11 h-11 rounded-[14px] bg-surface-container-high/80 border border-on-surface/10 flex items-center justify-center text-primary hover:bg-surface-container-high transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[24px]" data-icon="equalizer">equalizer</span>
+</a>
+<!-- 6 Navigation Icons (3rd icon: Analytics & Reports is active) -->
+<nav aria-label="Primary Navigation" class="flex flex-col items-center gap-3">
+<a class="w-11 h-11 rounded-[14px] flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#" title="Dashboard Overview">
+<span class="material-symbols-outlined text-[22px]" data-icon="home">home</span>
+</a>
+<a class="w-11 h-11 rounded-[14px] flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#" title="Accounts &amp; Cards">
+<span class="material-symbols-outlined text-[22px]" data-icon="credit_card">credit_card</span>
+</a>
+<a aria-current="page" class="w-11 h-11 rounded-[14px] flex items-center justify-center bg-gradient-to-br from-primary-container to-primary text-on-primary-fixed font-bold shadow-lg shadow-primary/25 active:scale-95 transition-all duration-200" href="#" title="Analytics &amp; Reports">
+<span class="material-symbols-outlined text-[22px]" data-icon="bar_chart" style="font-variation-settings: 'FILL' 1;">bar_chart</span>
+</a>
+<a class="w-11 h-11 rounded-[14px] flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#" title="Bills &amp; Calendar">
+<span class="material-symbols-outlined text-[22px]" data-icon="calendar_month">calendar_month</span>
+</a>
+<a class="w-11 h-11 rounded-[14px] flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#" title="Savings &amp; Budget Goals">
+<span class="material-symbols-outlined text-[22px]" data-icon="track_changes">track_changes</span>
+</a>
+<a class="w-11 h-11 rounded-[14px] flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#" title="System Settings &amp; Export">
+<span class="material-symbols-outlined text-[22px]" data-icon="settings">settings</span>
+</a>
+</nav>
+<div class="w-11 h-11 flex items-center justify-center">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse" title="System Online"></span>
+</div>
+</aside>
+<!-- Mobile Bottom Navigation Bar -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-surface-container/85 backdrop-blur-md px-3 py-2 flex items-center justify-around">
+<a aria-label="Dashboard Overview" class="w-11 h-11 rounded-[14px] flex items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="home">home</span>
+</a>
+<a aria-label="Accounts &amp; Cards" class="w-11 h-11 rounded-[14px] flex items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="credit_card">credit_card</span>
+</a>
+<a aria-current="page" aria-label="Analytics &amp; Reports" class="w-11 h-11 rounded-[14px] flex items-center justify-center bg-gradient-to-br from-primary-container to-primary text-on-primary-fixed font-bold shadow-lg shadow-primary/25" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="bar_chart" style="font-variation-settings: 'FILL' 1;">bar_chart</span>
+</a>
+<a aria-label="Bills &amp; Calendar" class="w-11 h-11 rounded-[14px] flex items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="calendar_month">calendar_month</span>
+</a>
+<a aria-label="Savings &amp; Budget Goals" class="w-11 h-11 rounded-[14px] flex items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="track_changes">track_changes</span>
+</a>
+<a aria-label="System Settings &amp; Export" class="w-11 h-11 rounded-[14px] flex items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="settings">settings</span>
+</a>
+</nav>
+<!-- Main Content Shell -->
+<div class="relative z-10 md:pl-[72px] pb-24 md:pb-10 min-h-screen flex flex-col">
+<!-- Top Status Header Bar -->
+<header class="flex justify-between items-center w-full px-4 md:px-6 py-4 bg-transparent dark:bg-transparent">
+<!-- Ambient Status Indicators -->
+<div class="flex items-center gap-4 md:gap-6 text-on-surface-variant font-label-md text-label-md">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant" data-icon="thermostat">thermostat</span>
+<span>12°C</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant" data-icon="water_drop">water_drop</span>
+<span>68%</span>
+</div>
+<div class="hidden sm:flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary" data-icon="wifi">wifi</span>
+<span class="text-on-surface">Online</span>
+</div>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-3">
+<!-- Month Selector -->
+<button class="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full glass-pill font-label-lg text-label-lg text-on-surface hover:bg-surface-container-high transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant" data-icon="calendar_today">calendar_today</span>
+<span>Nov 2026</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant" data-icon="expand_more">expand_more</span>
+</button>
+<!-- Primary Action -->
+<button class="flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-primary-container to-primary text-on-primary-fixed font-label-lg text-label-lg font-semibold shadow-lg shadow-primary/20 hover:brightness-110 transition-all duration-200 active:scale-95" type="button">
+<span>+ Add Transaction</span>
+</button>
+<!-- Notification Bell -->
+<button aria-label="Notifications" class="relative w-10 h-10 rounded-full glass-pill flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-primary"></span>
+</button>
+<!-- User Profile Avatar -->
+<img class="w-10 h-10 rounded-full object-cover border border-on-surface/15" data-alt="A close-up studio portrait of a young woman named Scarlett with soft natural lighting, dark-mode glassmorphic personal finance app aesthetic, deep midnight navy background, subtle emerald and teal ambient rim light, crisp modern editorial photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCP9N7pDEci4UGhrxxfTC9DNO77MmSwSY-o2LtJ1LAok7vvTNTP0KgM4HPp4GRYxFxaXmJow_68L9pSgzfzVA99rcLiRZPOF1TDsaoBNRZwqJ8fegyk607RAewjhWplR79Xgm3mL3KgihPZfMxdqAC_iUeq0Rk_4uzRlGJy7-tzGZ4hT6JAC5C61GnVDNl3Mw5emS1P1TCF69t9PFOyPP5lWzNDCZ9hdYzVHLof-6w"/>
+</div>
+</header>
+<!-- Main Dashboard Canvas -->
+<main class="flex-1 px-4 md:px-6 max-w-[1440px] w-full mx-auto space-y-5">
+<!-- Page Header & Timeframe Filter Pills -->
+<section class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pt-1">
+<div>
+<p class="font-label-sm text-label-sm text-primary tracking-widest mb-1">PERSONAL FINANCE</p>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Analytics &amp; Cashflow Reports</h1>
+</div>
+<!-- Timeframe Filter Pills -->
+<div aria-label="Timeframe filter" class="inline-flex items-center p-1 rounded-full glass-pill self-start lg:self-auto" role="group">
+<button class="timeframe-btn px-3.5 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-200" data-range="1M" type="button">1M</button>
+<button class="timeframe-btn px-3.5 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-200" data-range="3M" type="button">3M</button>
+<button class="timeframe-btn px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-gradient-to-r from-primary-container to-primary text-on-primary-fixed font-semibold shadow-sm transition-all duration-200" data-range="6M" type="button">6M</button>
+<button class="timeframe-btn px-3.5 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-200" data-range="1Y" type="button">1Y</button>
+<button class="timeframe-btn px-3.5 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-200" data-range="All" type="button">All</button>
+</div>
+</section>
+<!-- Top KPI Row (12-column grid) -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-5">
+<!-- KPI 1: Net Cashflow -->
+<div class="md:col-span-4 glass-card rounded-[20px] p-5 relative overflow-hidden">
+<div class="flex items-center justify-between mb-3">
+<span class="font-body-md text-body-md text-on-surface-variant">Net Cashflow</span>
+<div class="w-9 h-9 rounded-full bg-primary/15 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]" data-icon="trending_up">trending_up</span>
+</div>
+</div>
+<div class="flex items-baseline gap-3 flex-wrap">
+<span class="font-display-lg text-display-lg text-on-surface tabular-nums">+$3,130.00</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary/15 text-primary font-label-md text-label-md font-semibold">
+<span class="material-symbols-outlined text-[14px]" data-icon="arrow_upward">arrow_upward</span>
+              +14.2%
+            </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Income $7,450.00 minus Expenses $4,320.00</p>
+</div>
+<!-- KPI 2: Savings Rate -->
+<div class="md:col-span-4 glass-card rounded-[20px] p-5">
+<div class="flex items-center justify-between mb-3">
+<span class="font-body-md text-body-md text-on-surface-variant">Savings Rate</span>
+<div class="w-9 h-9 rounded-full bg-secondary/15 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]" data-icon="savings">savings</span>
+</div>
+</div>
+<div class="flex items-baseline gap-3">
+<span class="font-display-lg text-display-lg text-on-surface tabular-nums">42.0%</span>
+<span class="font-label-md text-label-md text-primary">+3.4% vs. target</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-on-surface/10 mt-3 overflow-hidden">
+<div class="h-full rounded-full bg-gradient-to-r from-primary-container to-primary" style="width: 42%;"></div>
+</div>
+</div>
+<!-- KPI 3: Average Daily Spend -->
+<div class="md:col-span-4 glass-card rounded-[20px] p-5">
+<div class="flex items-center justify-between mb-3">
+<span class="font-body-md text-body-md text-on-surface-variant">Average Daily Spend</span>
+<div class="w-9 h-9 rounded-full bg-tertiary/15 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[20px]" data-icon="payments">payments</span>
+</div>
+</div>
+<div class="flex items-baseline gap-3">
+<span class="font-display-lg text-display-lg text-on-surface tabular-nums">$144.00</span>
+<span class="font-label-md text-label-md text-on-surface-variant">30-day avg</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Lowest spend on Tuesdays ($92.10 avg)</p>
+</div>
+</section>
+<!-- Main Analytics Grid: Cashflow Trend (7 cols) + Category Breakdown (5 cols) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+<!-- Income vs. Expenses Cashflow Trend -->
+<div class="lg:col-span-7 glass-card rounded-[20px] p-6 flex flex-col justify-between">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Income vs. Expenses Cashflow Trend</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Jun – Nov 2026 monthly cashflow comparison</p>
+</div>
+<div class="flex items-center gap-4 font-label-md text-label-md">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-gradient-to-t from-primary-container to-primary"></span>
+<span class="text-on-surface-variant">Income</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-gradient-to-t from-secondary-container to-secondary"></span>
+<span class="text-on-surface-variant">Expenses</span>
+</div>
+</div>
+</div>
+<!-- Grouped Bar Chart -->
+<div class="relative h-64 flex items-end justify-between gap-2 sm:gap-4 pt-6 pb-2 border-b border-on-surface/10">
+<!-- Y-Axis Gridlines -->
+<div class="hidden sm:flex flex-col justify-between h-full text-on-surface-variant font-label-md text-label-md pr-2 select-none">
+<span>10K</span>
+<span>8K</span>
+<span>6K</span>
+<span>4K</span>
+<span>2K</span>
+<span>0</span>
+</div>
+<!-- Bars Container -->
+<div class="flex-1 grid grid-cols-6 gap-2 sm:gap-4 h-full items-end">
+<!-- Jun -->
+<div class="flex flex-col items-center h-full justify-end group">
+<div class="flex items-end gap-1.5 h-full w-full justify-center">
+<div class="w-3 sm:w-4 rounded-t-[6px] bg-gradient-to-t from-primary-container to-primary transition-all duration-300 group-hover:brightness-110" style="height: 54%;" title="Jun Income: $5,400"></div>
+<div class="w-3 sm:w-4 rounded-t-[6px] bg-gradient-to-t from-secondary-container to-secondary transition-all duration-300 group-hover:brightness-110" style="height: 36%;" title="Jun Expenses: $3,600"></div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant mt-2.5">Jun</span>
+</div>
+<!-- Jul -->
+<div class="flex flex-col items-center h-full justify-end group">
+<div class="flex items-end gap-1.5 h-full w-full justify-center">
+<div class="w-3 sm:w-4 rounded-t-[6px] bg-gradient-to-t from-primary-container to-primary transition-all duration-300 group-hover:brightness-110" style="height: 62%;" title="Jul Income: $6,200"></div>
+<div class="w-3 sm:w-4 rounded-t-[6px] bg-gradient-to-t from-secondary-container to-secondary transition-all duration-300 group-hover:brightness-110" style="height: 41%;" title="Jul Expenses: $4,100"></div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant mt-2.5">Jul</span>
+</div>
+<!-- Aug -->
+<div class="flex flex-col items-center h-full justify-end group">
+<div class="flex items-end gap-1.5 h-full w-full justify-center">
+<div class="w-3 sm:w-4 rounded-t-[6px] bg-gradient-to-t from-primary-container to-primary transition-all duration-300 group-hover:brightness-110" style="height: 66%;" title="Aug Income: $6,600"></div>
+<div class="w-3 sm:w-4 rounded-t-[6px] bg-gradient-to-t from-secondary-container to-secondary transition-all duration-300 group-hover:brightness-110" style="height: 44%;" title="Aug Expenses: $4,400"></div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant mt-2.5">Aug</span>
+</div>
+<!-- Sep -->
+<div class="flex flex-col items-center h-full justify-end group">
+<div class="flex items-end gap-1.5 h-full w-full justify-center">
+<div class="w-3 sm:w-4 rounded-t-[6px] bg-gradient-to-t from-primary-container to-primary transition-all duration-300 group-hover:brightness-110" style="height: 70%;" title="Sep Income: $7,000"></div>
+<div class="w-3 sm:w-4 rounded-t-[6px] bg-gradient-to-t from-secondary-container to-secondary transition-all duration-300 group-hover:brightness-110" style="height: 46%;" title="Sep Expenses: $4,600"></div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant mt-2.5">Sep</span>
+</div>
+<!-- Oct -->
+<div class="flex flex-col items-center h-full justify-end group">
+<div class="flex items-end gap-1.5 h-full w-full justify-center">
+<div class="w-3 sm:w-4 rounded-t-[6px] bg-gradient-to-t from-primary-container to-primary transition-all duration-300 group-hover:brightness-110" style="height: 76%;" title="Oct Income: $7,600"></div>
+<div class="w-3 sm:w-4 rounded-t-[6px] bg-gradient-to-t from-secondary-container to-secondary transition-all duration-300 group-hover:brightness-110" style="height: 51%;" title="Oct Expenses: $5,100"></div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant mt-2.5">Oct</span>
+</div>
+<!-- Nov -->
+<div class="flex flex-col items-center h-full justify-end group">
+<div class="flex items-end gap-1.5 h-full w-full justify-center">
+<div class="w-3 sm:w-4 rounded-t-[6px] bg-gradient-to-t from-primary-container to-primary transition-all duration-300 group-hover:brightness-110" style="height: 86%;" title="Nov Income: $7,450"></div>
+<div class="w-3 sm:w-4 rounded-t-[6px] bg-gradient-to-t from-secondary-container to-secondary transition-all duration-300 group-hover:brightness-110" style="height: 58%;" title="Nov Expenses: $4,320"></div>
+</div>
+<span class="font-label-md text-label-md text-primary font-semibold mt-2.5">Nov</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Category Breakdown Donut Chart -->
+<div class="lg:col-span-5 glass-card rounded-[20px] p-6 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Category Breakdown</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Nov 2026 total spend distribution</p>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant tabular-nums">$4,320.00</span>
+</div>
+<div class="flex flex-col sm:flex-row items-center gap-6 my-auto">
+<!-- Donut Chart -->
+<div class="relative w-44 h-44 flex-shrink-0 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 120 120">
+<circle cx="60" cy="60" fill="none" r="46" stroke="rgba(221,226,248,0.08)" stroke-width="14"></circle>
+<!-- Housing 34% -->
+<circle cx="60" cy="60" fill="none" r="46" stroke="#4edea3" stroke-dasharray="98.27 289.03" stroke-dashoffset="0" stroke-width="14"></circle>
+<!-- Shopping 30% -->
+<circle cx="60" cy="60" fill="none" r="46" stroke="#10b981" stroke-dasharray="86.71 289.03" stroke-dashoffset="-98.27" stroke-width="14"></circle>
+<!-- Food & Dining 17% -->
+<circle cx="60" cy="60" fill="none" r="46" stroke="#bdc2ff" stroke-dasharray="49.13 289.03" stroke-dashoffset="-184.98" stroke-width="14"></circle>
+<!-- Transport 7% -->
+<circle cx="60" cy="60" fill="none" r="46" stroke="#f9bd22" stroke-dasharray="20.23 289.03" stroke-dashoffset="-234.11" stroke-width="14"></circle>
+<!-- Health 5% -->
+<circle cx="60" cy="60" fill="none" r="46" stroke="#ffb4ab" stroke-dasharray="14.45 289.03" stroke-dashoffset="-254.34" stroke-width="14"></circle>
+<!-- Software 7% -->
+<circle cx="60" cy="60" fill="none" r="46" stroke="#2f3aa3" stroke-dasharray="20.23 289.03" stroke-dashoffset="-268.79" stroke-width="14"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<span class="font-headline-sm text-headline-sm text-on-surface tabular-nums">$4,320</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Total Spend</span>
+</div>
+</div>
+<!-- Color-coded Legend -->
+<div class="flex-1 w-full space-y-2.5">
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+<span class="text-on-surface">Housing</span>
+</div>
+<span class="text-on-surface-variant tabular-nums font-medium">34%</span>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+<span class="text-on-surface">Shopping</span>
+</div>
+<span class="text-on-surface-variant tabular-nums font-medium">30%</span>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span class="text-on-surface">Food &amp; Dining</span>
+</div>
+<span class="text-on-surface-variant tabular-nums font-medium">17%</span>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+<span class="text-on-surface">Transport</span>
+</div>
+<span class="text-on-surface-variant tabular-nums font-medium">7%</span>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-error"></span>
+<span class="text-on-surface">Health</span>
+</div>
+<span class="text-on-surface-variant tabular-nums font-medium">5%</span>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container"></span>
+<span class="text-on-surface">Software</span>
+</div>
+<span class="text-on-surface-variant tabular-nums font-medium">7%</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Month-over-Month Comparison Table -->
+<section class="glass-card rounded-[20px] p-6">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Month-over-Month Comparison</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Detailed monthly cashflow and variance percentages</p>
+</div>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full glass-pill font-label-md text-label-md text-on-surface hover:bg-surface-container-high transition-all duration-200 self-start sm:self-auto" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="download">download</span>
+<span>Export CSV</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-on-surface/10 text-on-surface-variant font-label-md text-label-md">
+<th class="py-3 pr-4 font-medium">Month</th>
+<th class="py-3 px-4 font-medium text-right">Income</th>
+<th class="py-3 px-4 font-medium text-right">Expenses</th>
+<th class="py-3 px-4 font-medium text-right">Net Cashflow</th>
+<th class="py-3 pl-4 font-medium text-right">MoM Variance</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-on-surface/5 font-body-md text-body-md">
+<tr class="hover:bg-surface-container-high/40 transition-colors">
+<td class="py-3.5 pr-4 font-medium text-on-surface">Nov 2026</td>
+<td class="py-3.5 px-4 text-right tabular-nums text-primary">$7,450.00</td>
+<td class="py-3.5 px-4 text-right tabular-nums text-on-surface">$4,320.00</td>
+<td class="py-3.5 px-4 text-right tabular-nums font-semibold text-on-surface">+$3,130.00</td>
+<td class="py-3.5 pl-4 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary/15 text-primary font-label-md text-label-md tabular-nums">+14.2%</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high/40 transition-colors">
+<td class="py-3.5 pr-4 font-medium text-on-surface">Oct 2026</td>
+<td class="py-3.5 px-4 text-right tabular-nums text-primary">$7,600.00</td>
+<td class="py-3.5 px-4 text-right tabular-nums text-on-surface">$4,860.00</td>
+<td class="py-3.5 px-4 text-right tabular-nums font-semibold text-on-surface">+$2,740.00</td>
+<td class="py-3.5 pl-4 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary/15 text-primary font-label-md text-label-md tabular-nums">+14.1%</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high/40 transition-colors">
+<td class="py-3.5 pr-4 font-medium text-on-surface">Sep 2026</td>
+<td class="py-3.5 px-4 text-right tabular-nums text-primary">$7,000.00</td>
+<td class="py-3.5 px-4 text-right tabular-nums text-on-surface">$4,600.00</td>
+<td class="py-3.5 px-4 text-right tabular-nums font-semibold text-on-surface">+$2,400.00</td>
+<td class="py-3.5 pl-4 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary/15 text-primary font-label-md text-label-md tabular-nums">+9.1%</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high/40 transition-colors">
+<td class="py-3.5 pr-4 font-medium text-on-surface">Aug 2026</td>
+<td class="py-3.5 px-4 text-right tabular-nums text-primary">$6,600.00</td>
+<td class="py-3.5 px-4 text-right tabular-nums text-on-surface">$4,400.00</td>
+<td class="py-3.5 px-4 text-right tabular-nums font-semibold text-on-surface">+$2,200.00</td>
+<td class="py-3.5 pl-4 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary/15 text-primary font-label-md text-label-md tabular-nums">+4.8%</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high/40 transition-colors">
+<td class="py-3.5 pr-4 font-medium text-on-surface">Jul 2026</td>
+<td class="py-3.5 px-4 text-right tabular-nums text-primary">$6,200.00</td>
+<td class="py-3.5 px-4 text-right tabular-nums text-on-surface">$4,100.00</td>
+<td class="py-3.5 px-4 text-right tabular-nums font-semibold text-on-surface">+$2,100.00</td>
+<td class="py-3.5 pl-4 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary/15 text-primary font-label-md text-label-md tabular-nums">+16.7%</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high/40 transition-colors">
+<td class="py-3.5 pr-4 font-medium text-on-surface">Jun 2026</td>
+<td class="py-3.5 px-4 text-right tabular-nums text-primary">$5,400.00</td>
+<td class="py-3.5 px-4 text-right tabular-nums text-on-surface">$3,600.00</td>
+<td class="py-3.5 px-4 text-right tabular-nums font-semibold text-on-surface">+$1,800.00</td>
+<td class="py-3.5 pl-4 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-error/15 text-error font-label-md text-label-md tabular-nums">-2.4%</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+<script>
+    // Interactive timeframe filter pills
+    const timeframeBtns = document.querySelectorAll('.timeframe-btn');
+    timeframeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        timeframeBtns.forEach(b => {
+          b.className = 'timeframe-btn px-3.5 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-200';
+        });
+        btn.className = 'timeframe-btn px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-gradient-to-r from-primary-container to-primary text-on-primary-fixed font-semibold shadow-sm transition-all duration-200';
+      });
+    });
+  </script>
+</body></html>

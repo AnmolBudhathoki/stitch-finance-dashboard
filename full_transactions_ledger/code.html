@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Personal Finance — Full Transactions Ledger</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed-variant": "#2f3aa3",
+            "on-surface-variant": "#bbcabf",
+            "inverse-on-surface": "#2a3040",
+            "outline": "#86948a",
+            "surface-tint": "#4edea3",
+            "surface-container-highest": "#2f3445",
+            "surface-dim": "#0d1322",
+            "tertiary-fixed-dim": "#f9bd22",
+            "on-primary-fixed-variant": "#005236",
+            "on-secondary-fixed": "#000767",
+            "on-error-container": "#ffdad6",
+            "inverse-surface": "#dde2f8",
+            "background": "#0d1322",
+            "inverse-primary": "#006c49",
+            "tertiary": "#f9bd22",
+            "on-tertiary-container": "#4a3500",
+            "error-container": "#93000a",
+            "secondary": "#bdc2ff",
+            "surface": "#0d1322",
+            "on-background": "#dde2f8",
+            "surface-container-low": "#151b2b",
+            "surface-container": "#191f2f",
+            "surface-variant": "#2f3445",
+            "primary-container": "#10b981",
+            "on-surface": "#dde2f8",
+            "surface-bright": "#33394a",
+            "secondary-fixed": "#e0e0ff",
+            "on-primary-container": "#00422b",
+            "on-tertiary": "#402d00",
+            "on-secondary-container": "#a8afff",
+            "surface-container-lowest": "#080e1d",
+            "on-secondary": "#131e8c",
+            "primary": "#4edea3",
+            "secondary-container": "#2f3aa3",
+            "outline-variant": "#3c4a42",
+            "tertiary-fixed": "#ffdf9f",
+            "on-primary-fixed": "#002113",
+            "surface-container-high": "#242a3a",
+            "on-primary": "#003824",
+            "tertiary-container": "#ce9a00",
+            "primary-fixed-dim": "#4edea3",
+            "secondary-fixed-dim": "#bdc2ff",
+            "primary-fixed": "#6ffbbe",
+            "on-tertiary-fixed-variant": "#5c4300",
+            "on-error": "#690005",
+            "on-tertiary-fixed": "#261a00",
+            "error": "#ffb4ab"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "gutter": "1.25rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "title-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .glass-panel {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md min-h-screen relative overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- Atmospheric Ambient Glow Orbs -->
+<div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+<div class="absolute -top-32 left-1/4 w-[520px] h-[520px] rounded-full bg-primary-container/15 blur-[140px]"></div>
+<div class="absolute top-1/3 -right-24 w-[460px] h-[460px] rounded-full bg-secondary-container/20 blur-[140px]"></div>
+<div class="absolute -bottom-32 left-1/3 w-[480px] h-[480px] rounded-full bg-primary/10 blur-[150px]"></div>
+</div>
+<!-- Desktop Left 72px Vertical Navigation Rail (SideNavBar) -->
+<aside aria-label="Primary Navigation" class="hidden md:flex fixed left-0 top-0 h-screen w-[72px] z-50 flex-col items-center py-6 justify-between bg-surface-container/65 dark:bg-surface-container/65 backdrop-blur-md">
+<!-- Brand Logo Badge -->
+<a class="w-11 h-11 rounded-DEFAULT bg-surface-container-high/80 border border-outline-variant/40 flex items-center justify-center text-primary hover:bg-surface-container-high transition-all duration-200 active:scale-95" href="#" title="Personal Finance - Workspace">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">equalizer</span>
+</a>
+<!-- 6 Navigation Rail Items -->
+<nav class="flex flex-col items-center gap-3">
+<button aria-label="Dashboard Overview" class="w-11 h-11 rounded-DEFAULT flex items-center justify-center bg-gradient-to-br from-primary-container to-primary text-on-primary-container shadow-lg shadow-primary-container/25 font-bold active:scale-95 transition-all duration-200" title="Dashboard Overview" type="button">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">home</span>
+</button>
+<button aria-label="Accounts &amp; Cards" class="w-11 h-11 rounded-DEFAULT flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" title="Accounts &amp; Cards" type="button">
+<span class="material-symbols-outlined text-[22px]">credit_card</span>
+</button>
+<button aria-label="Analytics &amp; Reports" class="w-11 h-11 rounded-DEFAULT flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" title="Analytics &amp; Reports" type="button">
+<span class="material-symbols-outlined text-[22px]">bar_chart</span>
+</button>
+<button aria-label="Bills &amp; Calendar" class="w-11 h-11 rounded-DEFAULT flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" title="Bills &amp; Calendar" type="button">
+<span class="material-symbols-outlined text-[22px]">calendar_month</span>
+</button>
+<button aria-label="Savings &amp; Budget Goals" class="w-11 h-11 rounded-DEFAULT flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" title="Savings &amp; Budget Goals" type="button">
+<span class="material-symbols-outlined text-[22px]">track_changes</span>
+</button>
+<button aria-label="System Settings &amp; Export" class="w-11 h-11 rounded-DEFAULT flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" title="System Settings &amp; Export" type="button">
+<span class="material-symbols-outlined text-[22px]">settings</span>
+</button>
+</nav>
+<!-- Workspace Indicator -->
+<div class="w-2 h-2 rounded-full bg-primary" title="Workspace Active"></div>
+</aside>
+<!-- Main Content Shell -->
+<div class="relative z-10 md:pl-[72px] pb-24 md:pb-10 min-h-screen flex flex-col">
+<!-- Top Status Header Bar (TopNavBar) -->
+<header class="flex justify-between items-center w-full px-4 md:px-6 py-4 bg-transparent dark:bg-transparent">
+<!-- Left Ambient Status Indicators -->
+<div class="flex items-center gap-4 text-on-surface-variant font-label-md text-label-md">
+<span class="inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">thermostat</span>
+<span>12°C</span>
+</span>
+<span class="inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">water_drop</span>
+<span>68%</span>
+</span>
+<span class="hidden sm:inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">wifi</span>
+<span>Online</span>
+</span>
+</div>
+<!-- Right Actions: Nov 2026 selector, + Add Transaction, Notifications, Profile Avatar -->
+<div class="flex items-center gap-2.5 md:gap-3">
+<button class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface-container/75 border border-outline-variant/40 text-on-surface font-label-lg text-label-lg hover:bg-surface-container-high transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">calendar_month</span>
+<span>Nov 2026</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">expand_more</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-primary-container to-primary text-on-primary-container font-label-lg text-label-lg font-semibold shadow-lg shadow-primary-container/20 hover:opacity-95 transition-all duration-200 active:scale-95" onclick="showToast('Add Transaction modal ready')" type="button">
+<span>+ Add Transaction</span>
+</button>
+<button aria-label="notifications" class="relative w-10 h-10 rounded-full bg-surface-container/75 border border-outline-variant/40 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-primary"></span>
+</button>
+<img alt="Scarlett user profile avatar" class="w-10 h-10 rounded-full object-cover border border-outline-variant/60" data-alt="A professional studio portrait of a young woman named Scarlett with dark hair, soft warm lighting, wearing minimalist dark attire against a deep midnight navy and teal atmospheric background, matching a sleek dark-mode glassmorphic personal finance app aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPxIBohtV5OTChY5zizPYgCal38ynAHdLpSojiaukl_dEch6H7E2B2qIM77mLr0i0NnfqFVedtYZEmfaHfxw6awECRl2sTzxRkDXVCA4k8fsOOpLOHnKhg8_gwaYwK1k7XGTOKZtCwjiC_vW21bWhAXP2PtJnmgrWRL7J_HPNu5xAz4JUxVMLMUyYQ4s7G4IprhQ0KZ-4AquSXRqDeFZIBjYNmK2MNQHZwToRVbVY"/>
+</div>
+</header>
+<!-- Main Dashboard Canvas -->
+<main class="flex-1 px-4 md:px-6 max-w-[1440px] w-full mx-auto space-y-5">
+<!-- Page Header -->
+<section class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-1">
+<div>
+<p class="font-label-sm text-label-sm text-primary tracking-widest mb-1">PERSONAL FINANCE</p>
+<div class="flex items-center gap-3">
+<a class="w-9 h-9 rounded-full bg-surface-container/75 border border-outline-variant/40 flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all duration-200" href="#" title="Back to Dashboard Overview">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+</a>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Full Transactions Ledger</h1>
+</div>
+</div>
+<div class="flex items-center gap-2.5">
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface-container/75 border border-outline-variant/40 text-on-surface font-label-lg text-label-lg hover:bg-surface-container-high transition-all duration-200 active:scale-95" onclick="showToast('Exported November 2026 ledger to CSV')" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">download</span>
+<span>Export CSV</span>
+</button>
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface-container/75 border border-outline-variant/40 text-on-surface font-label-lg text-label-lg hover:bg-surface-container-high transition-all duration-200 active:scale-95" onclick="showToast('Exported November 2026 ledger to PDF')" type="button">
+<span class="material-symbols-outlined text-[18px] text-secondary">picture_as_pdf</span>
+<span>Export PDF</span>
+</button>
+</div>
+</section>
+<!-- Glassmorphic Filter Toolbar -->
+<section aria-label="Transaction Filters" class="glass-panel bg-surface-container/65 border border-outline-variant/40 rounded-DEFAULT p-4">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center">
+<!-- Search Input -->
+<div class="lg:col-span-4 relative">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full pl-10 pr-4 py-2.5 rounded-DEFAULT bg-surface-container-lowest/70 border border-outline-variant/40 text-on-surface placeholder:text-on-surface-variant/70 font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" id="searchInput" placeholder="Search merchant or note..." type="text"/>
+</div>
+<!-- Date Range Picker -->
+<div class="lg:col-span-2 relative">
+<button class="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-DEFAULT bg-surface-container-lowest/70 border border-outline-variant/40 text-on-surface font-body-md text-body-md hover:border-outline transition-colors" onclick="showToast('Date Range: Nov 1 – Nov 30, 2026')" type="button">
+<span class="inline-flex items-center gap-2 truncate">
+<span class="material-symbols-outlined text-[18px] text-primary">date_range</span>
+<span class="truncate">Nov 1 – 30, 2026</span>
+</span>
+</button>
+</div>
+<!-- Category Dropdown -->
+<div class="lg:col-span-2">
+<select aria-label="Category" class="w-full px-3.5 py-2.5 rounded-DEFAULT bg-surface-container-lowest/70 border border-outline-variant/40 text-on-surface font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="categoryFilter">
+<option value="All">Category: All</option>
+<option value="Food">Food</option>
+<option value="Transport">Transport</option>
+<option value="Shopping">Shopping</option>
+<option value="Housing">Housing</option>
+<option value="Software">Software</option>
+<option value="Income">Income</option>
+</select>
+</div>
+<!-- Type Toggle (All / Income / Expense) -->
+<div class="lg:col-span-2 flex items-center p-1 rounded-DEFAULT bg-surface-container-lowest/70 border border-outline-variant/40">
+<button class="type-btn flex-1 py-1.5 rounded-[12px] font-label-md text-label-md bg-primary-container/25 text-primary transition-all" data-type="All" type="button">All</button>
+<button class="type-btn flex-1 py-1.5 rounded-[12px] font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all" data-type="Income" type="button">Income</button>
+<button class="type-btn flex-1 py-1.5 rounded-[12px] font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all" data-type="Expense" type="button">Expense</button>
+</div>
+<!-- Card Selector -->
+<div class="lg:col-span-2">
+<select aria-label="Card" class="w-full px-3.5 py-2.5 rounded-DEFAULT bg-surface-container-lowest/70 border border-outline-variant/40 text-on-surface font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="cardFilter">
+<option value="All">All Cards</option>
+<option value="•••• 4582">•••• 4582</option>
+<option value="•••• 8914">•••• 8914</option>
+</select>
+</div>
+</div>
+</section>
+<!-- Full-Width Interactive Transactions Table -->
+<section aria-label="Transactions Ledger Table" class="glass-panel bg-surface-container/65 border border-outline-variant/40 rounded-DEFAULT overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/30 text-on-surface-variant font-label-sm text-label-sm">
+<th class="py-3.5 px-5">MERCHANT</th>
+<th class="py-3.5 px-4">DATE &amp; TIME</th>
+<th class="py-3.5 px-4">CARD USED</th>
+<th class="py-3.5 px-4">CATEGORY</th>
+<th class="py-3.5 px-4 text-right">AMOUNT</th>
+<th class="py-3.5 px-5 text-right">ACTIONS</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20" id="ledgerBody">
+<!-- Populated by JS -->
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-3 px-5 py-4 border-t border-outline-variant/30">
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="paginationInfo">Showing 1–6 of 10 transactions</p>
+<div class="flex items-center gap-2">
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-high/70 border border-outline-variant/40 text-on-surface-variant font-label-md text-label-md hover:text-on-surface disabled:opacity-40 transition-all" id="prevPage" type="button">Previous</button>
+<span class="px-3 py-1 rounded-full bg-primary-container/20 text-primary font-label-md text-label-md" id="pageIndicator">Page 1 of 2</span>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-high/70 border border-outline-variant/40 text-on-surface-variant font-label-md text-label-md hover:text-on-surface disabled:opacity-40 transition-all" id="nextPage" type="button">Next</button>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Mobile Bottom Navigation Bar -->
+<nav aria-label="Mobile Navigation" class="flex md:hidden fixed bottom-0 left-0 right-0 z-50 bg-surface-container/85 backdrop-blur-md px-2 py-2 justify-around items-center">
+<button aria-label="Dashboard Overview" class="w-11 h-11 rounded-DEFAULT flex items-center justify-center bg-gradient-to-br from-primary-container to-primary text-on-primary-container" type="button">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">home</span>
+</button>
+<button aria-label="Accounts &amp; Cards" class="w-11 h-11 rounded-DEFAULT flex items-center justify-center text-on-surface-variant" type="button">
+<span class="material-symbols-outlined text-[22px]">credit_card</span>
+</button>
+<button aria-label="Analytics &amp; Reports" class="w-11 h-11 rounded-DEFAULT flex items-center justify-center text-on-surface-variant" type="button">
+<span class="material-symbols-outlined text-[22px]">bar_chart</span>
+</button>
+<button aria-label="Bills &amp; Calendar" class="w-11 h-11 rounded-DEFAULT flex items-center justify-center text-on-surface-variant" type="button">
+<span class="material-symbols-outlined text-[22px]">calendar_month</span>
+</button>
+<button aria-label="Savings &amp; Budget Goals" class="w-11 h-11 rounded-DEFAULT flex items-center justify-center text-on-surface-variant" type="button">
+<span class="material-symbols-outlined text-[22px]">track_changes</span>
+</button>
+<button aria-label="System Settings &amp; Export" class="w-11 h-11 rounded-DEFAULT flex items-center justify-center text-on-surface-variant" type="button">
+<span class="material-symbols-outlined text-[22px]">settings</span>
+</button>
+</nav>
+<!-- Toast Notification -->
+<div class="fixed bottom-20 md:bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-DEFAULT bg-surface-container-highest/95 border border-primary/40 text-on-surface font-body-md text-body-md shadow-xl glass-panel" id="toast">
+<span class="material-symbols-outlined text-[18px] text-primary">check_circle</span>
+<span id="toastMessage">Action completed</span>
+</div>
+<script>
+    const transactions = [
+      { id: 1, merchant: "Grocery Store", date: "Nov 26, 2026 • 06:42 PM", card: "•••• 4582", category: "Food", type: "Expense", amount: -86.40, icon: "shopping_cart", iconBg: "bg-primary-container/20 text-primary", pillBg: "bg-primary-container/20 text-primary" },
+      { id: 2, merchant: "Gas Station", date: "Nov 25, 2026 • 08:15 AM", card: "•••• 4582", category: "Transport", type: "Expense", amount: -45.20, icon: "local_gas_station", iconBg: "bg-secondary-container/30 text-secondary", pillBg: "bg-secondary-container/30 text-secondary" },
+      { id: 3, merchant: "Online Subscription", date: "Nov 24, 2026 • 11:00 AM", card: "•••• 8914", category: "Software", type: "Expense", amount: -14.99, icon: "laptop_mac", iconBg: "bg-secondary-container/30 text-on-secondary-container", pillBg: "bg-secondary-container/30 text-on-secondary-container" },
+      { id: 4, merchant: "Salary Deposit", date: "Nov 22, 2026 • 09:00 AM", card: "•••• 4582", category: "Income", type: "Income", amount: 7450.00, icon: "arrow_upward", iconBg: "bg-primary-container/25 text-primary", pillBg: "bg-primary-container/25 text-primary" },
+      { id: 5, merchant: "Nordstrom Department", date: "Nov 20, 2026 • 03:28 PM", card: "•••• 8914", category: "Shopping", type: "Expense", amount: -320.00, icon: "shopping_bag", iconBg: "bg-primary-container/20 text-primary", pillBg: "bg-primary-container/20 text-primary" },
+      { id: 6, merchant: "Metro City Apartments", date: "Nov 18, 2026 • 10:05 AM", card: "•••• 4582", category: "Housing", type: "Expense", amount: -1450.00, icon: "home", iconBg: "bg-secondary-container/30 text-secondary", pillBg: "bg-secondary-container/30 text-secondary" },
+      { id: 7, merchant: "Whole Foods Market", date: "Nov 15, 2026 • 05:19 PM", card: "•••• 4582", category: "Food", type: "Expense", amount: -142.85, icon: "restaurant", iconBg: "bg-primary-container/20 text-primary", pillBg: "bg-primary-container/20 text-primary" },
+      { id: 8, merchant: "Cloud Workspace Pro", date: "Nov 12, 2026 • 01:12 PM", card: "•••• 8914", category: "Software", type: "Expense", amount: -29.00, icon: "cloud", iconBg: "bg-secondary-container/30 text-on-secondary-container", pillBg: "bg-secondary-container/30 text-on-secondary-container" },
+      { id: 9, merchant: "City Transit Pass", date: "Nov 08, 2026 • 07:50 AM", card: "•••• 4582", category: "Transport", type: "Expense", amount: -64.00, icon: "directions_car", iconBg: "bg-tertiary-container/20 text-tertiary", pillBg: "bg-tertiary-container/20 text-tertiary" },
+      { id: 10, merchant: "Design Consulting", date: "Nov 03, 2026 • 04:00 PM", card: "•••• 8914", category: "Income", type: "Income", amount: 1250.00, icon: "arrow_upward", iconBg: "bg-primary-container/25 text-primary", pillBg: "bg-primary-container/25 text-primary" }
+    ];
+
+    let state = { search: "", category: "All", type: "All", card: "All", page: 1, perPage: 6 };
+
+    const ledgerBody = document.getElementById("ledgerBody");
+    const paginationInfo = document.getElementById("paginationInfo");
+    const pageIndicator = document.getElementById("pageIndicator");
+    const prevBtn = document.getElementById("prevPage");
+    const nextBtn = document.getElementById("nextPage");
+
+    function formatCurrency(val) {
+      const abs = Math.abs(val).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return val >= 0 ? `+$${abs}` : `-$${abs}`;
+    }
+
+    function renderTable() {
+      const filtered = transactions.filter(t => {
+        const matchSearch = t.merchant.toLowerCase().includes(state.search.toLowerCase()) || t.category.toLowerCase().includes(state.search.toLowerCase());
+        const matchCat = state.category === "All" || t.category === state.category;
+        const matchType = state.type === "All" || t.type === state.type;
+        const matchCard = state.card === "All" || t.card === state.card;
+        return matchSearch && matchCat && matchType && matchCard;
+      });
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / state.perPage));
+      if (state.page > totalPages) state.page = totalPages;
+      const start = (state.page - 1) * state.perPage;
+      const pageItems = filtered.slice(start, start + state.perPage);
+
+      ledgerBody.innerHTML = pageItems.length ? pageItems.map(t => `
+        <tr class="hover:bg-surface-container-high/40 transition-colors">
+          <td class="py-3.5 px-5">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-DEFAULT ${t.iconBg} flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]">${t.icon}</span>
+              </div>
+              <span class="font-title-md text-title-md text-on-surface">${t.merchant}</span>
+            </div>
+          </td>
+          <td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant whitespace-nowrap">${t.date}</td>
+          <td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant whitespace-nowrap tabular-nums">${t.card}</td>
+          <td class="py-3.5 px-4">
+            <span class="inline-flex items-center px-3 py-1 rounded-full font-label-md text-label-md ${t.pillBg}">${t.category}</span>
+          </td>
+          <td class="py-3.5 px-4 text-right font-title-md text-title-md tabular-nums ${t.amount >= 0 ? 'text-primary' : 'text-on-surface'}">
+            ${formatCurrency(t.amount)}
+          </td>
+          <td class="py-3.5 px-5 text-right whitespace-nowrap">
+            <button type="button" onclick="showToast('Editing ${t.merchant}')" title="Edit" class="p-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors">
+              <span class="material-symbols-outlined text-[18px]">edit</span>
+            </button>
+            <button type="button" onclick="showToast('Deleted ${t.merchant}')" title="Delete" class="p-1.5 rounded-full text-on-surface-variant hover:text-error hover:bg-error-container/20 transition-colors">
+              <span class="material-symbols-outlined text-[18px]">delete</span>
+            </button>
+          </td>
+        </tr>
+      `).join("") : `
+        <tr>
+          <td colspan="6" class="py-10 text-center text-on-surface-variant font-body-md text-body-md">No transactions match your current filters.</td>
+        </tr>
+      `;
+
+      const end = Math.min(start + state.perPage, filtered.length);
+      paginationInfo.textContent = filtered.length ? `Showing ${start + 1}–${end} of ${filtered.length} transactions` : "Showing 0 transactions";
+      pageIndicator.textContent = `Page ${state.page} of ${totalPages}`;
+      prevBtn.disabled = state.page <= 1;
+      nextBtn.disabled = state.page >= totalPages;
+    }
+
+    document.getElementById("searchInput").addEventListener("input", e => { state.search = e.target.value; state.page = 1; renderTable(); });
+    document.getElementById("categoryFilter").addEventListener("change", e => { state.category = e.target.value; state.page = 1; renderTable(); });
+    document.getElementById("cardFilter").addEventListener("change", e => { state.card = e.target.value; state.page = 1; renderTable(); });
+
+    document.querySelectorAll(".type-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".type-btn").forEach(b => {
+          b.classList.remove("bg-primary-container/25", "text-primary");
+          b.classList.add("text-on-surface-variant");
+        });
+        btn.classList.add("bg-primary-container/25", "text-primary");
+        btn.classList.remove("text-on-surface-variant");
+        state.type = btn.dataset.type;
+        state.page = 1;
+        renderTable();
+      });
+    });
+
+    prevBtn.addEventListener("click", () => { if (state.page > 1) { state.page--; renderTable(); } });
+    nextBtn.addEventListener("click", () => { state.page++; renderTable(); });
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastMessage").textContent = msg;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 2600);
+    }
+
+    renderTable();
+  </script>
+</body></html>

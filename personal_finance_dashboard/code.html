@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Personal Finance — Financial Overview</title>
+<!-- Google Fonts: Plus Jakarta Sans & Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            midnight: '#0B1120',
+            deepTeal: '#0E2431',
+          }
+        }
+      }
+    };
+  </script>
+<!-- Base Layout & Atmospheric Background Styles -->
+<style data-purpose="layout-background">
+    body {
+      background: linear-gradient(135deg, #0B1120 0%, #0D1B2A 48%, #0E2431 100%);
+      color: #F8FAFC;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Ambient background glow orbs */
+    .glow-orb-emerald {
+      position: fixed;
+      top: -120px;
+      right: 10%;
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.16) 0%, rgba(16, 185, 129, 0) 70%);
+      filter: blur(60px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glow-orb-indigo {
+      position: fixed;
+      bottom: -140px;
+      left: 15%;
+      width: 560px;
+      height: 560px;
+      background: radial-gradient(circle, rgba(129, 140, 248, 0.14) 0%, rgba(129, 140, 248, 0) 70%);
+      filter: blur(70px);
+      pointer-events: none;
+      z-index: 0;
+    }
+  </style>
+<!-- Glassmorphism Card & Interactive Component Styles -->
+<style data-purpose="glassmorphism-cards">
+    .glass-card {
+      background: rgba(22, 33, 52, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.09), 0 12px 32px -8px rgba(0, 0, 0, 0.45);
+      border-radius: 20px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .glass-card-hover:hover {
+      border-color: rgba(255, 255, 255, 0.16);
+      transform: translateY(-2px);
+    }
+
+    .glass-pill {
+      background: rgba(22, 33, 52, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+    }
+
+    /* Total Balance Mesh Wave Gradient */
+    .balance-wave-card {
+      background:
+        radial-gradient(ellipse at 85% 20%, rgba(45, 212, 191, 0.42) 0%, rgba(16, 185, 129, 0.18) 38%, transparent 68%),
+        radial-gradient(ellipse at 95% 85%, rgba(16, 185, 129, 0.32) 0%, transparent 55%),
+        linear-gradient(135deg, rgba(20, 35, 56, 0.88) 0%, rgba(15, 42, 54, 0.82) 100%);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(45, 212, 191, 0.22);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.14), 0 14px 34px -8px rgba(16, 185, 129, 0.18);
+      border-radius: 20px;
+    }
+
+    /* Category Card Active Glow */
+    .category-active {
+      border-color: rgba(16, 185, 129, 0.65) !important;
+      background: linear-gradient(160deg, rgba(16, 185, 129, 0.22) 0%, rgba(22, 33, 52, 0.75) 100%) !important;
+      box-shadow: inset 0 1px 0 0 rgba(45, 212, 191, 0.3), 0 0 24px -4px rgba(16, 185, 129, 0.35) !important;
+    }
+
+    /* Virtual Debit Card Gradient */
+    .debit-card-visual {
+      background:
+        radial-gradient(circle at 20% 25%, rgba(45, 212, 191, 0.55) 0%, transparent 55%),
+        radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.45) 0%, transparent 50%),
+        linear-gradient(135deg, #0F3443 0%, #134E5E 45%, #0B2535 100%);
+      border: 1px solid rgba(45, 212, 191, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(11, 17, 32, 0.4);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.45);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+<!-- Ambient Background Glow Orbs -->
+<div class="glow-orb-emerald"></div>
+<div class="glow-orb-indigo"></div>
+<!-- BEGIN: AppShell -->
+<div class="relative z-10 flex min-h-screen">
+<!-- BEGIN: LeftSidebarRail -->
+<aside class="fixed left-0 top-0 bottom-0 w-[72px] flex flex-col items-center py-5 border-r border-white/[0.07] bg-[#0B1120]/70 backdrop-blur-xl z-40">
+<!-- Top App Logo Badge -->
+<button class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400/20 to-teal-500/10 border border-emerald-400/30 flex items-center justify-center mb-8 shadow-lg shadow-emerald-500/10 hover:scale-105 transition" onclick="switchView('dashboard')" title="Personal Finance Home">
+<svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M4 18V12M10 18V6M16 18V10M21 18H3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- 6 Navigation Icons -->
+<nav aria-label="Primary Navigation" class="flex-1 flex flex-col items-center gap-3 w-full px-3">
+<button class="nav-btn w-11 h-11 rounded-xl flex items-center justify-center transition-all bg-gradient-to-br from-emerald-500 to-teal-500 text-white shadow-lg shadow-emerald-500/30" data-nav="dashboard" onclick="switchView('dashboard')" title="Dashboard Overview">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<button class="nav-btn w-11 h-11 rounded-xl flex items-center justify-center transition-all text-slate-400 hover:text-white hover:bg-white/[0.06]" data-nav="accounts" onclick="switchView('accounts')" title="Accounts &amp; Cards">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<button class="nav-btn w-11 h-11 rounded-xl flex items-center justify-center transition-all text-slate-400 hover:text-white hover:bg-white/[0.06]" data-nav="analytics" onclick="switchView('analytics')" title="Analytics &amp; Reports">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<button class="nav-btn w-11 h-11 rounded-xl flex items-center justify-center transition-all text-slate-400 hover:text-white hover:bg-white/[0.06]" data-nav="calendar" onclick="switchView('calendar')" title="Scheduled Bills &amp; Calendar">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<button class="nav-btn w-11 h-11 rounded-xl flex items-center justify-center transition-all text-slate-400 hover:text-white hover:bg-white/[0.06]" data-nav="goals" onclick="switchView('goals')" title="Savings &amp; Budget Goals">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="9"></circle>
+<circle cx="12" cy="12" r="5"></circle>
+<circle cx="12" cy="12" fill="currentColor" r="1.5"></circle>
+</svg>
+</button>
+<button class="nav-btn w-11 h-11 rounded-xl flex items-center justify-center transition-all text-slate-400 hover:text-white hover:bg-white/[0.06]" data-nav="settings" onclick="switchView('settings')" title="System Settings &amp; Export">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</nav>
+</aside>
+<!-- END: LeftSidebarRail -->
+<!-- BEGIN: MainContentWrapper -->
+<div class="flex-1 ml-[72px] flex flex-col min-w-0">
+<!-- BEGIN: TopHeaderBar -->
+<header class="px-6 lg:px-10 pt-5 pb-3 flex items-center justify-between gap-4">
+<!-- Left Status Strip -->
+<div class="flex items-center gap-4 text-xs font-medium text-slate-300">
+<div class="flex items-center gap-1.5">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>12°C</span>
+</div>
+<div class="flex items-center gap-1.5">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 3.25C12 3.25 6 10.25 6 14.5a6 6 0 0012 0c0-4.25-6-11.25-6-11.25z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>68%</span>
+</div>
+<div class="flex items-center gap-1.5 text-emerald-400">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-slate-200">Online</span>
+</div>
+</div>
+<!-- Right Controls: Notifications & User Profile -->
+<div class="flex items-center gap-3 relative">
+<!-- Notification Bell -->
+<div class="relative">
+<button class="w-10 h-10 rounded-full glass-pill flex items-center justify-center text-slate-300 hover:text-white transition relative" id="notif-btn" onclick="togglePopover('notif-popover')">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-emerald-400 ring-2 ring-[#0B1120]"></span>
+</button>
+<!-- Notification Popover -->
+<div class="hidden absolute right-0 mt-2 w-80 glass-card p-4 z-50 shadow-2xl" id="notif-popover">
+<div class="flex items-center justify-between mb-3">
+<h4 class="text-sm font-semibold text-white">Notifications</h4>
+<span class="text-[11px] text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">2 New</span>
+</div>
+<div class="space-y-2.5 text-xs">
+<div class="p-2.5 rounded-xl bg-white/[0.04] border border-white/[0.06]">
+<p class="font-medium text-slate-200">Salary Deposit Received</p>
+<p class="text-slate-400 mt-0.5">+$7,450.00 credited to Main Checking.</p>
+</div>
+<div class="p-2.5 rounded-xl bg-white/[0.04] border border-white/[0.06]">
+<p class="font-medium text-slate-200">Savings Goal at 75%</p>
+<p class="text-slate-400 mt-0.5">You're $5,000 away from your $20,000 target.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- User Profile Avatar Dropdown -->
+<div class="relative">
+<button class="w-10 h-10 rounded-full overflow-hidden border-2 border-emerald-400/40 hover:border-emerald-400 transition focus:outline-none" onclick="togglePopover('profile-popover')">
+<img alt="User Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIzVmx7fIMdFjXjIM_OLGxGz7WXmWbsUwesxzIe9EWga6cr8CYb2idgVxi6L7gbEpQDnYKdWPXcng6VI7nv4Zzw1Dgy3HpQqJoZVaAwJgkdJhaWKj0J-jxd9Mrd3POBrCavTQU0ON9F6_aBIQd31-2boRQssn3UPwShf-x-7APyBDIX4uYcLv6hcTN4Btup9A62P1VK3QgM7KB3ZZJGVlQE7XreMQEQjxhiMDb8Zk"/>
+</button>
+<div class="hidden absolute right-0 mt-2 w-56 glass-card p-2 z-50 shadow-2xl" id="profile-popover">
+<div class="px-3 py-2 border-b border-white/[0.08]">
+<p class="text-sm font-semibold text-white" id="popover-username">Anmol</p>
+<p class="text-xs text-slate-400">Personal Pro Plan</p>
+</div>
+<button class="w-full text-left px-3 py-2 text-xs text-slate-300 hover:bg-white/[0.06] rounded-lg mt-1 transition" onclick="editUserName(); togglePopover('profile-popover')">Edit Display Name</button>
+<button class="w-full text-left px-3 py-2 text-xs text-slate-300 hover:bg-white/[0.06] rounded-lg transition" onclick="switchView('settings'); togglePopover('profile-popover')">Settings &amp; Preferences</button>
+<button class="w-full text-left px-3 py-2 text-xs text-rose-400 hover:bg-rose-500/10 rounded-lg transition" onclick="showToast('Signed out of session (Demo)')">Logout</button>
+</div>
+</div>
+</div>
+</header>
+<!-- END: TopHeaderBar -->
+<!-- BEGIN: MainViewport -->
+<main class="flex-1 px-6 lg:px-10 pb-12 max-w-[1440px] w-full mx-auto">
+<!-- BEGIN: HeroGreetingBar -->
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+<div>
+<p class="text-[11px] font-semibold tracking-[0.18em] text-slate-400 uppercase mb-1">Personal Finance</p>
+<h1 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+              Hi <span class="cursor-pointer hover:text-emerald-300 transition" id="hero-username" onclick="editUserName()" title="Click to edit name">Anmol</span>,
+            </h1>
+<p class="text-slate-300 text-sm sm:text-base mt-1">Here's your financial overview.</p>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<!-- Month/Year Selector Pill -->
+<div class="relative">
+<select class="glass-pill text-sm font-medium text-slate-200 rounded-full pl-10 pr-8 py-2.5 appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-500/40" id="month-selector" onchange="changeMonth(this.value)">
+<option class="bg-[#0B1120]" value="Nov 2026">Nov 2026</option>
+<option class="bg-[#0B1120]" value="Oct 2026">Oct 2026</option>
+<option class="bg-[#0B1120]" value="Sep 2026">Sep 2026</option>
+</select>
+<svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<!-- Quick Action: + Add Transaction -->
+<button class="px-4 py-2.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-semibold text-sm shadow-lg shadow-emerald-500/25 flex items-center gap-1.5 transition" onclick="openTransactionModal()">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Add Transaction</span>
+</button>
+</div>
+</section>
+<!-- END: HeroGreetingBar -->
+<!-- ==================== VIEW 1: DASHBOARD OVERVIEW ==================== -->
+<section class="view-section space-y-5" id="view-dashboard">
+<!-- Row 1: 3 KPI Summary Cards -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+<!-- Total Balance Card (Wider Left Card) -->
+<div class="lg:col-span-6 balance-wave-card p-6 flex flex-col justify-between relative overflow-hidden">
+<div>
+<p class="text-sm font-medium text-slate-300">Total Balance</p>
+<h2 class="text-3xl sm:text-4xl font-bold text-white mt-2 tabular-nums tracking-tight" id="kpi-balance">$24,580.00</h2>
+</div>
+<div class="flex items-center gap-3 mt-5">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500 text-slate-950">
+                  ↑ +8.4%
+                </span>
+<span class="text-xs text-slate-300" id="kpi-balance-sub">vs. Oct 2026</span>
+</div>
+</div>
+<!-- Income Card -->
+<div class="lg:col-span-3 glass-card glass-card-hover p-6 flex flex-col justify-between">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-emerald-400">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M19 14l-7 7m0 0l-7-7m7 7V3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<span class="text-sm font-medium text-slate-300">Income</span>
+</div>
+<div class="mt-4">
+<h3 class="text-2xl sm:text-3xl font-bold text-white tabular-nums" id="kpi-income">$7,450.00</h3>
+<p class="text-xs font-semibold text-emerald-400 mt-2" id="kpi-income-trend">↑ +12.6%</p>
+</div>
+</div>
+<!-- Expenses Card -->
+<div class="lg:col-span-3 glass-card glass-card-hover p-6 flex flex-col justify-between">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-rose-500/15 border border-rose-400/25 flex items-center justify-center text-rose-400">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M5 10l7-7m0 0l7 7m-7-7v18" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<span class="text-sm font-medium text-slate-300">Expenses</span>
+</div>
+<div class="mt-4">
+<h3 class="text-2xl sm:text-3xl font-bold text-white tabular-nums" id="kpi-expenses">$4,320.00</h3>
+<p class="text-xs font-semibold text-rose-400 mt-2" id="kpi-expenses-trend">↑ +5.1%</p>
+</div>
+</div>
+</div>
+<!-- Row 2: 2-Column Analytics & Goals Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+<!-- Left Card: Monthly Overview Bar Chart -->
+<div class="lg:col-span-7 glass-card p-6 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-base font-semibold text-white">Monthly Overview</h3>
+<span class="text-xs text-slate-400">Jun – Nov 2026</span>
+</div>
+<!-- Interactive Dual-Series Bar Chart -->
+<div class="relative h-56 flex items-end justify-between gap-2 pt-6 pb-2 pl-8 border-b border-white/[0.06]" id="monthly-chart-container">
+<!-- Y-Axis Labels -->
+<div class="absolute left-0 top-6 bottom-2 flex flex-col justify-between text-[11px] text-slate-400 tabular-nums pointer-events-none">
+<span>10K</span>
+<span>8K</span>
+<span>6K</span>
+<span>4K</span>
+<span>2K</span>
+<span>0</span>
+</div>
+<!-- Bars rendered by JS -->
+</div>
+<!-- Bottom Legend -->
+<div class="flex items-center justify-center gap-6 mt-4 text-xs text-slate-300">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+<span>Income</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-violet-400"></span>
+<span>Expenses</span>
+</div>
+</div>
+</div>
+<!-- Right Stacked Cards -->
+<div class="lg:col-span-5 flex flex-col gap-5">
+<!-- Top: Savings Goal -->
+<div class="glass-card glass-card-hover p-6 flex items-center justify-between gap-4 cursor-pointer" onclick="switchView('goals')">
+<div class="flex-1">
+<div class="flex items-center gap-2 text-slate-200 font-medium text-sm">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="9"></circle>
+<circle cx="12" cy="12" r="4"></circle>
+</svg>
+<span>Savings Goal</span>
+</div>
+<p class="text-2xl font-bold text-white mt-2 tabular-nums" id="dash-savings-current">$15,000</p>
+<p class="text-xs text-slate-400 mt-0.5" id="dash-savings-target">of $20,000</p>
+<div class="w-full h-2 rounded-full bg-white/[0.08] mt-3 overflow-hidden">
+<div class="h-full rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 transition-all duration-500" id="dash-savings-bar" style="width: 75%"></div>
+</div>
+</div>
+<!-- Circular Progress Ring -->
+<div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
+<svg class="w-24 h-24 -rotate-90" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="40" stroke="rgba(255,255,255,0.08)" stroke-width="10"></circle>
+<circle cx="50" cy="50" fill="none" id="dash-savings-ring" r="40" stroke="url(#emeraldGrad)" stroke-dasharray="251.2" stroke-dashoffset="62.8" stroke-linecap="round" stroke-width="10"></circle>
+<defs>
+<lineargradient id="emeraldGrad" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#10B981"></stop>
+<stop offset="100%" stop-color="#2DD4BF"></stop>
+</lineargradient>
+</defs>
+</svg>
+<span class="absolute text-base font-bold text-white tabular-nums" id="dash-savings-pct">75%</span>
+</div>
+</div>
+<!-- Bottom: My Cards -->
+<div class="glass-card glass-card-hover p-6 cursor-pointer" onclick="switchView('accounts')">
+<div class="flex items-center gap-2 text-slate-200 font-medium text-sm mb-4">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>My Cards</span>
+</div>
+<div class="flex items-center justify-between gap-4">
+<!-- Contactless Card Graphic -->
+<div class="debit-card-visual rounded-2xl p-4 w-52 h-28 flex flex-col justify-between shrink-0 relative overflow-hidden">
+<div class="flex justify-end">
+<svg class="w-5 h-5 text-white/80" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<p class="text-sm font-semibold tracking-widest text-white/95 tabular-nums">•••• •••• 4582</p>
+</div>
+<div class="text-right">
+<p class="text-xl font-bold text-white tabular-nums">$3,275.00</p>
+<p class="text-xs text-slate-400 mt-1">Available</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 3: 5 Expense Category Cards -->
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4" id="category-cards-row">
+<!-- Rendered by JS -->
+</div>
+<!-- Row 4: Recent Transactions Panel -->
+<div class="glass-card p-6">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+<div class="flex items-center gap-3">
+<h3 class="text-base font-semibold text-white">Recent Transactions</h3>
+<span class="hidden text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2.5 py-0.5 rounded-full cursor-pointer" id="active-category-badge" onclick="filterByCategory(null)">
+                  Clear Filter ×
+                </span>
+</div>
+<div class="flex items-center gap-3">
+<input class="glass-pill text-xs text-slate-200 placeholder-slate-400 rounded-full px-3.5 py-1.5 w-44 focus:outline-none focus:ring-1 focus:ring-emerald-400/50" id="dash-tx-search" oninput="renderDashboardTransactions()" placeholder="Search..." type="text"/>
+<button class="text-xs font-medium text-slate-300 hover:text-emerald-400 transition whitespace-nowrap" onclick="switchView('ledger')">View All →</button>
+</div>
+</div>
+<div class="divide-y divide-white/[0.06]" id="dash-transactions-list">
+<!-- Rendered by JS -->
+</div>
+</div>
+</section>
+<!-- ==================== VIEW 2: FULL TRANSACTIONS LEDGER ==================== -->
+<section class="view-section hidden space-y-5" id="view-ledger">
+<div class="glass-card p-6">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+<div>
+<h2 class="text-xl font-bold text-white">Full Transactions Ledger</h2>
+<p class="text-xs text-slate-400 mt-0.5">Search, filter, edit, or export your complete financial records.</p>
+</div>
+<div class="flex flex-wrap items-center gap-2.5">
+<input class="glass-pill text-xs text-slate-200 rounded-xl px-3.5 py-2 w-44 focus:outline-none" id="ledger-search" oninput="renderLedger()" placeholder="Search merchant..." type="text"/>
+<select class="glass-pill text-xs text-slate-200 rounded-xl px-3 py-2 focus:outline-none" id="ledger-type-filter" onchange="renderLedger()">
+<option class="bg-[#0B1120]" value="all">All Types</option>
+<option class="bg-[#0B1120]" value="income">Income</option>
+<option class="bg-[#0B1120]" value="expense">Expense</option>
+</select>
+<select class="glass-pill text-xs text-slate-200 rounded-xl px-3 py-2 focus:outline-none" id="ledger-cat-filter" onchange="renderLedger()">
+<option class="bg-[#0B1120]" value="all">All Categories</option>
+<option class="bg-[#0B1120]" value="Food">Food</option>
+<option class="bg-[#0B1120]" value="Transport">Transport</option>
+<option class="bg-[#0B1120]" value="Software">Software</option>
+<option class="bg-[#0B1120]" value="Shopping">Shopping</option>
+<option class="bg-[#0B1120]" value="Housing">Housing</option>
+<option class="bg-[#0B1120]" value="Health">Health</option>
+<option class="bg-[#0B1120]" value="Income">Income</option>
+</select>
+<button class="px-3.5 py-2 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] text-xs font-medium text-white transition" onclick="exportCSV()">Export CSV</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-white/[0.08] text-[11px] uppercase tracking-wider text-slate-400">
+<th class="py-3 px-3">Merchant / Description</th>
+<th class="py-3 px-3">Date</th>
+<th class="py-3 px-3">Category</th>
+<th class="py-3 px-3">Card</th>
+<th class="py-3 px-3 text-right">Amount</th>
+<th class="py-3 px-3 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/[0.05] text-sm" id="ledger-table-body">
+<!-- Rendered by JS -->
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- ==================== VIEW 3: ACCOUNTS & CARDS ==================== -->
+<section class="view-section hidden space-y-5" id="view-accounts">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+<!-- Primary Card -->
+<div class="glass-card p-6 space-y-5">
+<div class="flex items-center justify-between">
+<h3 class="text-base font-semibold text-white">Primary Debit Card</h3>
+<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30" id="card-status-badge">Active</span>
+</div>
+<div class="debit-card-visual rounded-2xl p-5 h-44 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs uppercase tracking-widest text-white/75">Platinum</span>
+<svg class="w-6 h-6 text-white/80" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div>
+<p class="text-lg font-bold tracking-widest text-white tabular-nums">•••• •••• •••• 4582</p>
+<div class="flex justify-between items-center mt-2 text-xs text-white/75">
+<span>Available: $3,275.00</span>
+<span>EXP 09/29</span>
+</div>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="flex-1 py-2.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] text-xs font-semibold text-white transition" id="freeze-card-btn" onclick="toggleCardFreeze()">Freeze Card</button>
+<button class="flex-1 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/30 text-xs font-semibold transition" onclick="showToast('Transfer modal opened (Demo)')">Transfer Funds</button>
+</div>
+</div>
+<!-- Linked Bank Accounts -->
+<div class="lg:col-span-2 glass-card p-6">
+<h3 class="text-base font-semibold text-white mb-4">Connected Bank Accounts &amp; Wallets</h3>
+<div class="space-y-3">
+<div class="p-4 rounded-2xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-between">
+<div>
+<p class="font-semibold text-white text-sm">Main Checking Account</p>
+<p class="text-xs text-slate-400">Routing •••• 8821 • Instant Sync</p>
+</div>
+<p class="text-lg font-bold text-white tabular-nums">$14,250.00</p>
+</div>
+<div class="p-4 rounded-2xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-between">
+<div>
+<p class="font-semibold text-white text-sm">High-Yield Savings Vault</p>
+<p class="text-xs text-slate-400">4.65% APY • Auto-Save Enabled</p>
+</div>
+<p class="text-lg font-bold text-emerald-400 tabular-nums">$15,000.00</p>
+</div>
+<div class="p-4 rounded-2xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-between">
+<div>
+<p class="font-semibold text-white text-sm">Digital Wallet (Apple / Google Pay)</p>
+<p class="text-xs text-slate-400">Linked to •••• 4582</p>
+</div>
+<p class="text-lg font-bold text-white tabular-nums">$1,055.00</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== VIEW 4: ANALYTICS & CASHFLOW ==================== -->
+<section class="view-section hidden space-y-5" id="view-analytics">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+<div class="glass-card p-6">
+<h3 class="text-base font-semibold text-white mb-4">Expense Breakdown by Category</h3>
+<div class="space-y-3.5">
+<div>
+<div class="flex justify-between text-xs mb-1"><span class="text-slate-300">Housing ($1,450.00)</span><span class="text-slate-400">36%</span></div>
+<div class="h-2 rounded-full bg-white/[0.08]"><div class="h-full rounded-full bg-sky-400" style="width:36%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-xs mb-1"><span class="text-slate-300">Shopping ($1,280.00)</span><span class="text-slate-400">32%</span></div>
+<div class="h-full h-2 rounded-full bg-white/[0.08]"><div class="h-full rounded-full bg-emerald-400" style="width:32%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-xs mb-1"><span class="text-slate-300">Food &amp; Dining ($740.00)</span><span class="text-slate-400">18%</span></div>
+<div class="h-2 rounded-full bg-white/[0.08]"><div class="h-full rounded-full bg-violet-400" style="width:18%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-xs mb-1"><span class="text-slate-300">Transport ($320.00)</span><span class="text-slate-400">8%</span></div>
+<div class="h-2 rounded-full bg-white/[0.08]"><div class="h-full rounded-full bg-amber-400" style="width:8%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-xs mb-1"><span class="text-slate-300">Health ($210.00)</span><span class="text-slate-400">6%</span></div>
+<div class="h-2 rounded-full bg-white/[0.08]"><div class="h-full rounded-full bg-pink-400" style="width:6%"></div></div>
+</div>
+</div>
+</div>
+<div class="glass-card p-6 flex flex-col justify-between">
+<div>
+<h3 class="text-base font-semibold text-white mb-2">Net Worth Growth</h3>
+<p class="text-3xl font-bold text-emerald-400 tabular-nums">+18.4% YoY</p>
+<p class="text-xs text-slate-400 mt-1">Consistent positive cashflow over the last 6 months.</p>
+</div>
+<div class="mt-6 p-4 rounded-2xl bg-white/[0.04] border border-white/[0.06] grid grid-cols-3 gap-4 text-center">
+<div>
+<p class="text-xs text-slate-400">Avg. Income</p>
+<p class="text-sm font-bold text-white mt-1 tabular-nums">$6,450</p>
+</div>
+<div>
+<p class="text-xs text-slate-400">Avg. Expense</p>
+<p class="text-sm font-bold text-white mt-1 tabular-nums">$3,890</p>
+</div>
+<div>
+<p class="text-xs text-slate-400">Savings Rate</p>
+<p class="text-sm font-bold text-emerald-400 mt-1 tabular-nums">39.7%</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== VIEW 5: BILLS & CALENDAR ==================== -->
+<section class="view-section hidden space-y-5" id="view-calendar">
+<div class="glass-card p-6">
+<div class="flex items-center justify-between mb-5">
+<div>
+<h2 class="text-xl font-bold text-white">Scheduled Bills &amp; Calendar</h2>
+<p class="text-xs text-slate-400">November 2026 recurring payments and deposits</p>
+</div>
+<span class="text-xs px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">4 Scheduled</span>
+</div>
+<div class="space-y-3" id="bills-list">
+<!-- Rendered by JS -->
+</div>
+</div>
+</section>
+<!-- ==================== VIEW 6: SAVINGS & BUDGET GOALS ==================== -->
+<section class="view-section hidden space-y-5" id="view-goals">
+<div class="glass-card p-6">
+<div class="flex items-center justify-between mb-5">
+<div>
+<h2 class="text-xl font-bold text-white">Savings &amp; Budget Goals</h2>
+<p class="text-xs text-slate-400">Track your targets and add quick top-ups.</p>
+</div>
+<button class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 text-xs font-bold" onclick="topUpSavings(500)">+ Quick Top-Up $500</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="p-5 rounded-2xl bg-white/[0.04] border border-white/[0.07]">
+<div class="flex justify-between items-center">
+<h4 class="font-semibold text-white">Emergency Fund</h4>
+<span class="text-xs font-bold text-emerald-400" id="goal-pct-label">75%</span>
+</div>
+<p class="text-xl font-bold text-white mt-2 tabular-nums"><span id="goal-current-label">$15,000</span> <span class="text-xs font-normal text-slate-400">/ $20,000</span></p>
+<div class="w-full h-2.5 rounded-full bg-white/[0.08] mt-3 overflow-hidden">
+<div class="h-full rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 transition-all duration-300" id="goal-bar-fill" style="width: 75%"></div>
+</div>
+</div>
+<div class="p-5 rounded-2xl bg-white/[0.04] border border-white/[0.07]">
+<div class="flex justify-between items-center">
+<h4 class="font-semibold text-white">Japan Vacation 2027</h4>
+<span class="text-xs font-bold text-violet-400">45%</span>
+</div>
+<p class="text-xl font-bold text-white mt-2 tabular-nums">$2,250 <span class="text-xs font-normal text-slate-400">/ $5,000</span></p>
+<div class="w-full h-2.5 rounded-full bg-white/[0.08] mt-3 overflow-hidden">
+<div class="h-full rounded-full bg-gradient-to-r from-violet-400 to-indigo-400" style="width: 45%"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== VIEW 7: SETTINGS & EXPORT ==================== -->
+<section class="view-section hidden space-y-5" id="view-settings">
+<div class="glass-card p-6 max-w-2xl">
+<h2 class="text-xl font-bold text-white mb-4">System Settings &amp; Data Management</h2>
+<div class="space-y-4">
+<div>
+<label class="block text-xs font-medium text-slate-400 mb-1.5">Currency Display</label>
+<select class="glass-pill text-sm text-white rounded-xl px-4 py-2.5 w-full focus:outline-none" onchange="showToast('Currency updated to ' + this.value)">
+<option class="bg-[#0B1120]" value="USD ($)">USD ($)</option>
+<option class="bg-[#0B1120]" value="NPR (Rs.)">NPR (Rs.)</option>
+<option class="bg-[#0B1120]" value="EUR (€)">EUR (€)</option>
+</select>
+</div>
+<div class="flex items-center justify-between p-4 rounded-xl bg-white/[0.04] border border-white/[0.06]">
+<div>
+<p class="text-sm font-medium text-white">Real-time Sync</p>
+<p class="text-xs text-slate-400">Automatically sync bank feeds</p>
+</div>
+<input checked="" class="rounded text-emerald-500 focus:ring-emerald-500 bg-slate-800 border-slate-600" type="checkbox"/>
+</div>
+<div class="pt-2 flex gap-3">
+<button class="px-4 py-2.5 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-semibold hover:bg-emerald-500/30 transition" onclick="exportCSV()">Export CSV Backup</button>
+<button class="px-4 py-2.5 rounded-xl bg-white/[0.08] text-white text-xs font-semibold hover:bg-white/[0.14] transition" onclick="showToast('JSON backup downloaded')">Export JSON</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- END: MainViewport -->
+</div>
+<!-- END: MainContentWrapper -->
+</div>
+<!-- END: AppShell -->
+<!-- BEGIN: AddTransactionModal -->
+<div class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" id="tx-modal">
+<div class="glass-card w-full max-w-md p-6 shadow-2xl">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold text-white">Add Transaction</h3>
+<button class="text-slate-400 hover:text-white text-xl" onclick="closeTransactionModal()">×</button>
+</div>
+<form class="space-y-4" onsubmit="saveNewTransaction(event)">
+<div>
+<label class="block text-xs text-slate-400 mb-1">Merchant / Title</label>
+<input class="w-full glass-pill rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-1 focus:ring-emerald-400" id="new-tx-title" placeholder="e.g. Whole Foods Market" required="" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-xs text-slate-400 mb-1">Amount ($)</label>
+<input class="w-full glass-pill rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-1 focus:ring-emerald-400" id="new-tx-amount" placeholder="45.00" required="" step="0.01" type="number"/>
+</div>
+<div>
+<label class="block text-xs text-slate-400 mb-1">Type</label>
+<select class="w-full glass-pill rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none" id="new-tx-type">
+<option class="bg-[#0B1120]" value="expense">Expense</option>
+<option class="bg-[#0B1120]" value="income">Income</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-xs text-slate-400 mb-1">Category</label>
+<select class="w-full glass-pill rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none" id="new-tx-cat">
+<option class="bg-[#0B1120]" value="Food">Food</option>
+<option class="bg-[#0B1120]" value="Shopping">Shopping</option>
+<option class="bg-[#0B1120]" value="Transport">Transport</option>
+<option class="bg-[#0B1120]" value="Housing">Housing</option>
+<option class="bg-[#0B1120]" value="Health">Health</option>
+<option class="bg-[#0B1120]" value="Software">Software</option>
+<option class="bg-[#0B1120]" value="Income">Income</option>
+</select>
+</div>
+<div>
+<label class="block text-xs text-slate-400 mb-1">Date</label>
+<input class="w-full glass-pill rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none" id="new-tx-date" type="text" value="Nov 27, 2026"/>
+</div>
+</div>
+<div class="flex justify-end gap-2 pt-2">
+<button class="px-4 py-2 rounded-xl bg-white/[0.08] text-xs font-semibold text-slate-300" onclick="closeTransactionModal()" type="button">Cancel</button>
+<button class="px-5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 text-xs font-bold" type="submit">Save Record</button>
+</div>
+</form>
+</div>
+</div>
+<!-- END: AddTransactionModal -->
+<!-- Toast Notification -->
+<div class="hidden fixed bottom-6 right-6 z-50 glass-card px-4 py-3 text-xs font-medium text-emerald-300 border-emerald-400/30 shadow-xl" id="toast"></div>
+<!-- Application State & Interactivity -->
+<script data-purpose="app-state-and-data">
+    const monthPresets = {
+      'Nov 2026': { balance: '$24,580.00', income: '$7,450.00', expenses: '$4,320.00', sub: 'vs. Oct 2026', incTrend: '↑ +12.6%', expTrend: '↑ +5.1%' },
+      'Oct 2026': { balance: '$22,675.00', income: '$6,615.00', expenses: '$4,110.00', sub: 'vs. Sep 2026', incTrend: '↑ +4.2%', expTrend: '↓ -2.4%' },
+      'Sep 2026': { balance: '$20,170.00', income: '$6,350.00', expenses: '$4,210.00', sub: 'vs. Aug 2026', incTrend: '↑ +6.8%', expTrend: '↑ +1.9%' }
+    };
+
+    const chartData = [
+      { month: 'Jun', income: 4800, expense: 2900 },
+      { month: 'Jul', income: 5600, expense: 3500 },
+      { month: 'Aug', income: 6200, expense: 4000 },
+      { month: 'Sep', income: 6900, expense: 4600 },
+      { month: 'Oct', income: 7700, expense: 5100 },
+      { month: 'Nov', income: 9100, expense: 6100 }
+    ];
+
+    const categories = [
+      { id: 'Shopping', label: 'Shopping', amount: '$1,280.00', color: 'emerald', barWidth: '72%', icon: 'M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z' },
+      { id: 'Food', label: 'Food & Dining', amount: '$740.00', color: 'indigo', barWidth: '48%', icon: 'M12 6v6m0 0v6m0-6h6m-6 0H6' },
+      { id: 'Housing', label: 'Housing', amount: '$1,450.00', color: 'sky', barWidth: '82%', icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6' },
+      { id: 'Transport', label: 'Transport', amount: '$320.00', color: 'amber', barWidth: '35%', icon: 'M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z' },
+      { id: 'Health', label: 'Health', amount: '$210.00', color: 'pink', barWidth: '25%', icon: 'M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z' }
+    ];
+
+    let transactions = [
+      { id: 1, title: 'Grocery Store', date: 'Nov 26, 2026', amount: -86.40, category: 'Food', card: '•••• 4582' },
+      { id: 2, title: 'Gas Station', date: 'Nov 25, 2026', amount: -45.20, category: 'Transport', card: '•••• 4582' },
+      { id: 3, title: 'Online Subscription', date: 'Nov 24, 2026', amount: -14.99, category: 'Software', card: '•••• 4582' },
+      { id: 4, title: 'Salary Deposit', date: 'Nov 22, 2026', amount: 7450.00, category: 'Income', card: 'Main Checking' }
+    ];
+
+    let bills = [
+      { name: 'Apartment Rent', date: 'Nov 01, 2026', amount: '$1,450.00', paid: true },
+      { name: 'Cloud & Software Suite', date: 'Nov 24, 2026', amount: '$14.99', paid: true },
+      { name: 'Electric & Fiber Internet', date: 'Nov 29, 2026', amount: '$112.50', paid: false },
+      { name: 'Health Insurance', date: 'Nov 30, 2026', amount: '$210.00', paid: false }
+    ];
+
+    let activeCategoryFilter = null;
+    let savingsCurrent = 15000;
+    const savingsTarget = 20000;
+    let cardFrozen = false;
+  </script>
+<script data-purpose="ui-renderers-and-handlers">
+    function switchView(viewName) {
+      document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById('view-' + viewName);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.getAttribute('data-nav') === viewName;
+        if (isActive) {
+          btn.className = 'nav-btn w-11 h-11 rounded-xl flex items-center justify-center transition-all bg-gradient-to-br from-emerald-500 to-teal-500 text-white shadow-lg shadow-emerald-500/30';
+        } else {
+          btn.className = 'nav-btn w-11 h-11 rounded-xl flex items-center justify-center transition-all text-slate-400 hover:text-white hover:bg-white/[0.06]';
+        }
+      });
+
+      if (viewName === 'ledger') renderLedger();
+      if (viewName === 'calendar') renderBills();
+    }
+
+    function renderMonthlyChart() {
+      const container = document.getElementById('monthly-chart-container');
+      const axis = container.querySelector('div');
+      container.innerHTML = '';
+      container.appendChild(axis);
+
+      chartData.forEach(item => {
+        const incH = Math.round((item.income / 10000) * 100);
+        const expH = Math.round((item.expense / 10000) * 100);
+        const col = document.createElement('div');
+        col.className = 'flex-1 flex flex-col items-center gap-2 group relative h-full justify-end';
+        col.innerHTML = `
+          <div class="opacity-0 group-hover:opacity-100 transition pointer-events-none absolute -top-8 bg-[#0B1120] border border-white/15 px-2 py-1 rounded-lg text-[10px] text-white whitespace-nowrap z-20 shadow-xl">
+            <span class="text-emerald-400">$${item.income.toLocaleString()}</span> / <span class="text-violet-400">$${item.expense.toLocaleString()}</span>
+          </div>
+          <div class="w-full flex items-end justify-center gap-1.5 h-full pt-4">
+            <div class="w-3 sm:w-4 rounded-t-full bg-gradient-to-t from-emerald-500 to-teal-300 transition-all duration-300 group-hover:brightness-110" style="height: ${incH}%"></div>
+            <div class="w-3 sm:w-4 rounded-t-full bg-gradient-to-t from-indigo-500 to-violet-400 transition-all duration-300 group-hover:brightness-110" style="height: ${expH}%"></div>
+          </div>
+          <span class="text-[11px] text-slate-400">${item.month}</span>
+        `;
+        container.appendChild(col);
+      });
+    }
+
+    function renderCategoryCards() {
+      const row = document.getElementById('category-cards-row');
+      const colorMap = {
+        emerald: { bg: 'bg-emerald-500/20', text: 'text-emerald-400', bar: 'bg-emerald-400' },
+        indigo: { bg: 'bg-indigo-500/20', text: 'text-indigo-400', bar: 'bg-indigo-400' },
+        sky: { bg: 'bg-sky-500/20', text: 'text-sky-400', bar: 'bg-sky-400' },
+        amber: { bg: 'bg-amber-500/20', text: 'text-amber-400', bar: 'bg-amber-400' },
+        pink: { bg: 'bg-pink-500/20', text: 'text-pink-400', bar: 'bg-pink-400' }
+      };
+
+      row.innerHTML = categories.map(cat => {
+        const c = colorMap[cat.color];
+        const isActive = activeCategoryFilter === cat.id;
+        return `
+          <div onclick="filterByCategory('${cat.id}')" class="glass-card glass-card-hover p-4 cursor-pointer ${isActive ? 'category-active' : ''}">
+            <div class="w-9 h-9 rounded-xl ${c.bg} ${c.text} flex items-center justify-center mb-3">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="${cat.icon}" />
+              </svg>
+            </div>
+            <p class="text-xs text-slate-300 font-medium">${cat.label}</p>
+            <p class="text-lg font-bold text-white mt-0.5 tabular-nums">${cat.amount}</p>
+            <div class="w-full h-1.5 rounded-full bg-white/[0.08] mt-3 overflow-hidden">
+              <div class="h-full rounded-full ${c.bar}" style="width: ${cat.barWidth}"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterByCategory(catId) {
+      activeCategoryFilter = activeCategoryFilter === catId ? null : catId;
+      const badge = document.getElementById('active-category-badge');
+      if (activeCategoryFilter) {
+        badge.textContent = `Filter: ${activeCategoryFilter} ×`;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+      renderCategoryCards();
+      renderDashboardTransactions();
+    }
+
+    function renderDashboardTransactions() {
+      const list = document.getElementById('dash-transactions-list');
+      const query = (document.getElementById('dash-tx-search').value || '').toLowerCase();
+
+      const filtered = transactions.filter(tx => {
+        const matchesCat = !activeCategoryFilter || tx.category === activeCategoryFilter;
+        const matchesSearch = tx.title.toLowerCase().includes(query) || tx.category.toLowerCase().includes(query);
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<p class="text-xs text-slate-400 py-6 text-center">No matching transactions found.</p>`;
+        return;
+      }
+
+      list.innerHTML = filtered.slice(0, 6).map(tx => {
+        const isPos = tx.amount > 0;
+        const amtStr = (isPos ? '+' : '-') + '$' + Math.abs(tx.amount).toFixed(2);
+        return `
+          <div class="py-3.5 flex items-center justify-between gap-4 hover:bg-white/[0.03] px-2 rounded-xl transition">
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-xl ${isPos ? 'bg-emerald-500/20 text-emerald-400' : 'bg-indigo-500/20 text-indigo-300'} flex items-center justify-center font-bold text-sm">
+                ${tx.title.charAt(0)}
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-white">${tx.title}</p>
+                <p class="text-xs text-slate-400">${tx.date}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <span class="text-sm font-bold tabular-nums ${isPos ? 'text-emerald-400' : 'text-slate-200'}">${amtStr}</span>
+              <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white/[0.07] text-slate-300 border border-white/[0.08] w-20 text-center">${tx.category}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderLedger() {
+      const tbody = document.getElementById('ledger-table-body');
+      const q = (document.getElementById('ledger-search').value || '').toLowerCase();
+      const typeF = document.getElementById('ledger-type-filter').value;
+      const catF = document.getElementById('ledger-cat-filter').value;
+
+      const filtered = transactions.filter(tx => {
+        const mQ = tx.title.toLowerCase().includes(q);
+        const mT = typeF === 'all' || (typeF === 'income' ? tx.amount > 0 : tx.amount < 0);
+        const mC = catF === 'all' || tx.category === catF;
+        return mQ && mT && mC;
+      });
+
+      tbody.innerHTML = filtered.map(tx => {
+        const isPos = tx.amount > 0;
+        return `
+          <tr class="hover:bg-white/[0.03]">
+            <td class="py-3 px-3 font-medium text-white">${tx.title}</td>
+            <td class="py-3 px-3 text-slate-400 text-xs">${tx.date}</td>
+            <td class="py-3 px-3"><span class="text-xs px-2 py-0.5 rounded-full bg-white/[0.07] text-slate-300">${tx.category}</span></td>
+            <td class="py-3 px-3 text-xs text-slate-400">${tx.card}</td>
+            <td class="py-3 px-3 text-right font-bold tabular-nums ${isPos ? 'text-emerald-400' : 'text-slate-200'}">${isPos ? '+' : '-'}$${Math.abs(tx.amount).toFixed(2)}</td>
+            <td class="py-3 px-3 text-right">
+              <button onclick="deleteTransaction(${tx.id})" class="text-xs text-rose-400 hover:text-rose-300">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderBills() {
+      const list = document.getElementById('bills-list');
+      list.innerHTML = bills.map((b, idx) => `
+        <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-between">
+          <div>
+            <p class="text-sm font-semibold text-white">${b.name}</p>
+            <p class="text-xs text-slate-400">Due: ${b.date}</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-sm font-bold text-white tabular-nums">${b.amount}</span>
+            <button onclick="toggleBill(${idx})" class="text-xs px-3 py-1 rounded-full ${b.paid ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">
+              ${b.paid ? 'Paid' : 'Mark Paid'}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleBill(idx) {
+      bills[idx].paid = !bills[idx].paid;
+      renderBills();
+    }
+
+    function deleteTransaction(id) {
+      transactions = transactions.filter(t => t.id !== id);
+      renderLedger();
+      renderDashboardTransactions();
+      showToast('Transaction deleted');
+    }
+
+    function changeMonth(month) {
+      const data = monthPresets[month];
+      if (!data) return;
+      document.getElementById('kpi-balance').textContent = data.balance;
+      document.getElementById('kpi-income').textContent = data.income;
+      document.getElementById('kpi-expenses').textContent = data.expenses;
+      document.getElementById('kpi-balance-sub').textContent = data.sub;
+      document.getElementById('kpi-income-trend').textContent = data.incTrend;
+      document.getElementById('kpi-expenses-trend').textContent = data.expTrend;
+      showToast(`Switched overview to ${month}`);
+    }
+
+    function openTransactionModal() {
+      document.getElementById('tx-modal').classList.remove('hidden');
+    }
+
+    function closeTransactionModal() {
+      document.getElementById('tx-modal').classList.add('hidden');
+    }
+
+    function saveNewTransaction(e) {
+      e.preventDefault();
+      const title = document.getElementById('new-tx-title').value;
+      const rawAmt = parseFloat(document.getElementById('new-tx-amount').value);
+      const type = document.getElementById('new-tx-type').value;
+      const category = document.getElementById('new-tx-cat').value;
+      const date = document.getElementById('new-tx-date').value;
+
+      const amount = type === 'income' ? Math.abs(rawAmt) : -Math.abs(rawAmt);
+      transactions.unshift({ id: Date.now(), title, date, amount, category, card: '•••• 4582' });
+
+      closeTransactionModal();
+      e.target.reset();
+      renderDashboardTransactions();
+      showToast('Transaction added');
+    }
+
+    function topUpSavings(amt) {
+      savingsCurrent = Math.min(savingsTarget, savingsCurrent + amt);
+      const pct = Math.round((savingsCurrent / savingsTarget) * 100);
+      document.getElementById('dash-savings-current').textContent = `$${savingsCurrent.toLocaleString()}`;
+      document.getElementById('dash-savings-bar').style.width = `${pct}%`;
+      document.getElementById('dash-savings-pct').textContent = `${pct}%`;
+      document.getElementById('dash-savings-ring').setAttribute('stroke-dashoffset', (251.2 * (1 - pct / 100)).toFixed(1));
+      document.getElementById('goal-current-label').textContent = `$${savingsCurrent.toLocaleString()}`;
+      document.getElementById('goal-pct-label').textContent = `${pct}%`;
+      document.getElementById('goal-bar-fill').style.width = `${pct}%`;
+      showToast(`Added $${amt} to Savings Goal!`);
+    }
+
+    function toggleCardFreeze() {
+      cardFrozen = !cardFrozen;
+      const badge = document.getElementById('card-status-badge');
+      const btn = document.getElementById('freeze-card-btn');
+      badge.textContent = cardFrozen ? 'Frozen' : 'Active';
+      badge.className = cardFrozen
+        ? 'text-[11px] px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/30'
+        : 'text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
+      btn.textContent = cardFrozen ? 'Unfreeze Card' : 'Freeze Card';
+      showToast(cardFrozen ? 'Card frozen' : 'Card activated');
+    }
+
+    function editUserName() {
+      const current = document.getElementById('hero-username').textContent;
+      const next = prompt('Enter your display name:', current);
+      if (next && next.trim()) {
+        document.getElementById('hero-username').textContent = next.trim();
+        document.getElementById('popover-username').textContent = next.trim();
+      }
+    }
+
+    function togglePopover(id) {
+      document.getElementById(id).classList.toggle('hidden');
+    }
+
+    function exportCSV() {
+      const rows = [['Title', 'Date', 'Category', 'Card', 'Amount'], ...transactions.map(t => [t.title, t.date, t.category, t.card, t.amount])];
+      const csv = rows.map(r => r.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'financial-records.csv';
+      a.click();
+      showToast('CSV exported');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    // Initialize Dashboard
+    document.addEventListener('DOMContentLoaded', () => {
+      renderMonthlyChart();
+      renderCategoryCards();
+      renderDashboardTransactions();
+    });
+  </script>
+</body></html>

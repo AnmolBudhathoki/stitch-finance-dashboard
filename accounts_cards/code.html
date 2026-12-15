@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Personal Finance — Accounts &amp; Cards</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed-variant": "#2f3aa3",
+            "on-surface-variant": "#bbcabf",
+            "inverse-on-surface": "#2a3040",
+            "outline": "#86948a",
+            "surface-tint": "#4edea3",
+            "surface-container-highest": "#2f3445",
+            "surface-dim": "#0d1322",
+            "tertiary-fixed-dim": "#f9bd22",
+            "on-primary-fixed-variant": "#005236",
+            "on-secondary-fixed": "#000767",
+            "on-error-container": "#ffdad6",
+            "inverse-surface": "#dde2f8",
+            "background": "#0d1322",
+            "inverse-primary": "#006c49",
+            "tertiary": "#f9bd22",
+            "on-tertiary-container": "#4a3500",
+            "error-container": "#93000a",
+            "secondary": "#bdc2ff",
+            "surface": "#0d1322",
+            "on-background": "#dde2f8",
+            "surface-container-low": "#151b2b",
+            "surface-container": "#191f2f",
+            "surface-variant": "#2f3445",
+            "primary-container": "#10b981",
+            "on-surface": "#dde2f8",
+            "surface-bright": "#33394a",
+            "secondary-fixed": "#e0e0ff",
+            "on-primary-container": "#00422b",
+            "on-tertiary": "#402d00",
+            "on-secondary-container": "#a8afff",
+            "surface-container-lowest": "#080e1d",
+            "on-secondary": "#131e8c",
+            "primary": "#4edea3",
+            "secondary-container": "#2f3aa3",
+            "outline-variant": "#3c4a42",
+            "tertiary-fixed": "#ffdf9f",
+            "on-primary-fixed": "#002113",
+            "surface-container-high": "#242a3a",
+            "on-primary": "#003824",
+            "tertiary-container": "#ce9a00",
+            "primary-fixed-dim": "#4edea3",
+            "secondary-fixed-dim": "#bdc2ff",
+            "primary-fixed": "#6ffbbe",
+            "on-tertiary-fixed-variant": "#5c4300",
+            "on-error": "#690005",
+            "on-tertiary-fixed": "#261a00",
+            "error": "#ffb4ab"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "gutter": "1.25rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "title-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .glass-card {
+      background: rgba(25, 31, 47, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-card-active {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(25, 31, 47, 0.75));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(78, 222, 163, 0.35);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen antialiased selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+<!-- Ambient Atmospheric Glow Orbs -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+<div class="absolute -top-32 -left-24 w-96 h-96 rounded-full bg-primary-container/15 blur-3xl"></div>
+<div class="absolute top-1/3 -right-24 w-[420px] h-[420px] rounded-full bg-secondary-container/20 blur-3xl"></div>
+<div class="absolute -bottom-32 left-1/3 w-96 h-96 rounded-full bg-primary/10 blur-3xl"></div>
+</div>
+<!-- Desktop Left Navigation Rail (SideNavBar) -->
+<aside class="hidden md:flex fixed left-0 top-0 h-screen w-[72px] z-50 flex-col items-center py-6 justify-between bg-surface-container/65 dark:bg-surface-container/65 backdrop-blur-md">
+<!-- Brand Logo -->
+<a aria-label="Personal Finance App Logo Badge" class="w-11 h-11 rounded-[14px] bg-surface-container-high/80 border border-outline-variant/40 flex items-center justify-center text-primary hover:bg-surface-container-highest transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">bar_chart</span>
+</a>
+<!-- Navigation Icons -->
+<nav aria-label="Primary Navigation" class="flex flex-col items-center gap-3">
+<a class="w-11 h-11 rounded-[14px] flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#" title="Dashboard Overview">
+<span class="material-symbols-outlined text-[22px]">home</span>
+</a>
+<a aria-current="page" class="w-11 h-11 rounded-[14px] flex items-center justify-center bg-gradient-to-br from-primary-container to-primary text-on-primary font-bold shadow-lg shadow-primary-container/25 active:scale-95 transition-all duration-200" href="#" title="Accounts &amp; Cards">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">credit_card</span>
+</a>
+<a class="w-11 h-11 rounded-[14px] flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#" title="Analytics &amp; Reports">
+<span class="material-symbols-outlined text-[22px]">bar_chart</span>
+</a>
+<a class="w-11 h-11 rounded-[14px] flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#" title="Bills &amp; Calendar">
+<span class="material-symbols-outlined text-[22px]">calendar_month</span>
+</a>
+<a class="w-11 h-11 rounded-[14px] flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#" title="Savings &amp; Budget Goals">
+<span class="material-symbols-outlined text-[22px]">track_changes</span>
+</a>
+<a class="w-11 h-11 rounded-[14px] flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#" title="System Settings &amp; Export">
+<span class="material-symbols-outlined text-[22px]">settings</span>
+</a>
+</nav>
+<!-- Bottom Spacer / Workspace Indicator -->
+<div class="w-8 h-1 rounded-full bg-outline-variant/40"></div>
+</aside>
+<!-- Mobile Bottom Navigation Bar -->
+<nav aria-label="Mobile Navigation" class="md:hidden fixed bottom-0 left-0 right-0 z-50 flex items-center justify-around px-2 py-2.5 bg-surface-container/80 backdrop-blur-md">
+<a class="w-10 h-10 rounded-[12px] flex items-center justify-center text-on-surface-variant" href="#" title="Dashboard Overview">
+<span class="material-symbols-outlined text-[20px]">home</span>
+</a>
+<a aria-current="page" class="w-10 h-10 rounded-[12px] flex items-center justify-center bg-gradient-to-br from-primary-container to-primary text-on-primary font-bold shadow-md shadow-primary-container/25" href="#" title="Accounts &amp; Cards">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">credit_card</span>
+</a>
+<a class="w-10 h-10 rounded-[12px] flex items-center justify-center text-on-surface-variant" href="#" title="Analytics &amp; Reports">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+</a>
+<a class="w-10 h-10 rounded-[12px] flex items-center justify-center text-on-surface-variant" href="#" title="Bills &amp; Calendar">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+</a>
+<a class="w-10 h-10 rounded-[12px] flex items-center justify-center text-on-surface-variant" href="#" title="Savings &amp; Budget Goals">
+<span class="material-symbols-outlined text-[20px]">track_changes</span>
+</a>
+<a class="w-10 h-10 rounded-[12px] flex items-center justify-center text-on-surface-variant" href="#" title="System Settings &amp; Export">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</a>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="relative z-10 md:pl-[72px] pb-24 md:pb-10">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full px-4 md:px-6 py-4 bg-transparent dark:bg-transparent">
+<!-- Ambient Status Indicators -->
+<div class="flex items-center gap-4 md:gap-5 text-on-surface-variant font-body-sm text-body-sm">
+<span class="inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">thermostat</span>
+<span>12°C</span>
+</span>
+<span class="inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">water_drop</span>
+<span>68%</span>
+</span>
+<span class="hidden sm:inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">wifi</span>
+<span>Online</span>
+</span>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-2.5 md:gap-3">
+<!-- Month Selector -->
+<button class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface-container/75 border border-outline-variant/40 text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">calendar_today</span>
+<span>Nov 2026</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">expand_more</span>
+</button>
+<!-- Primary Action -->
+<button class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-primary-container to-primary text-on-primary font-label-md text-label-md font-semibold shadow-lg shadow-primary-container/20 hover:brightness-110 transition-all duration-200 active:scale-95" type="button">
+<span>+ Add Transaction</span>
+</button>
+<!-- Notification Bell -->
+<button aria-label="Notifications" class="relative w-10 h-10 rounded-full bg-surface-container/75 border border-outline-variant/40 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-primary"></span>
+</button>
+<!-- Profile Avatar -->
+<img class="w-10 h-10 rounded-full object-cover border border-outline-variant/50" data-alt="A modern, high-contrast studio portrait of Scarlett, a confident young professional woman with sleek dark hair, illuminated by soft emerald and cool indigo ambient rim lighting against a deep midnight navy background, matching a sleek dark-mode glassmorphic personal finance web application aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvvKs0xFcnJ53X3ugXwkhjKoIBxqfOPvjCBOGo3g1J4Z3Cl1YER8mld7R1tDJEtAhXGD4uiRxQexWwLQzE70Vu7pq82v5gopyV_iJPcYwUqRekJSJTgE_RNMTfCmeK9RFPSpT_VgSjalccOX-CvIJNtKgaGbVWdrEx7ve7B6TDVv8kaNlRqiYDSAiGXHGO8_ClpR1J6r_N4VSVrADQQ_KzOyNmDh1PupyYS9nosSU"/>
+</div>
+</header>
+<!-- Main Dashboard Container -->
+<main class="max-w-[1400px] mx-auto px-4 md:px-6 space-y-6">
+<!-- Page Header -->
+<section class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-1">
+<div>
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-1">PERSONAL FINANCE</p>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Accounts &amp; Cards</h1>
+</div>
+<div class="flex items-center gap-2.5">
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">add_card</span>
+<span>Issue Virtual Card</span>
+</button>
+</div>
+</section>
+<!-- Top Summary Row (12-column grid) -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Total Net Worth -->
+<div class="md:col-span-5 glass-card-active rounded-[20px] p-5 flex items-center justify-between relative overflow-hidden">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Total Net Worth</p>
+<p class="font-display-lg text-display-lg text-on-surface tabular-nums">$24,580.00</p>
+<div class="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container/20 text-primary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+<span>+8.4%</span>
+<span class="text-on-surface-variant font-normal">vs. Oct 2026</span>
+</div>
+</div>
+<div class="w-12 h-12 rounded-2xl bg-primary-container/20 border border-primary/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[26px]">account_balance_wallet</span>
+</div>
+</div>
+<!-- Available Credit -->
+<div class="md:col-span-4 glass-card rounded-[20px] p-5 flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Available Credit</p>
+<p class="font-headline-lg text-headline-lg text-on-surface tabular-nums">$12,400.00</p>
+<p class="mt-2 font-body-sm text-body-sm text-secondary">78% of $16,000.00 total limit</p>
+</div>
+<div class="w-12 h-12 rounded-2xl bg-secondary-container/30 border border-secondary/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[26px]">credit_score</span>
+</div>
+</div>
+<!-- Active Cards -->
+<div class="md:col-span-3 glass-card rounded-[20px] p-5 flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Active Cards</p>
+<p class="font-headline-lg text-headline-lg text-on-surface tabular-nums">3</p>
+<p class="mt-2 font-body-sm text-body-sm text-on-surface-variant">2 Physical · 1 Virtual</p>
+</div>
+<div class="w-12 h-12 rounded-2xl bg-surface-container-high border border-outline-variant/40 flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[26px]">style</span>
+</div>
+</div>
+</section>
+<!-- Main 2-Column Grid -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left Column: Interactive Physical & Virtual Cards -->
+<div class="lg:col-span-7 space-y-5">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">My Cards</h2>
+<span class="font-label-md text-label-md text-on-surface-variant">Tap eye to reveal details</span>
+</div>
+<!-- Card 1: Primary Emerald-to-Cyan Contactless Debit Card -->
+<div class="glass-card rounded-[20px] p-5 transition-all duration-300" id="card-container-1">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+<!-- Visual Card -->
+<div class="md:col-span-6 relative rounded-[18px] p-5 bg-gradient-to-br from-primary-container via-primary/80 to-surface-container-high text-on-primary shadow-xl overflow-hidden min-h-[184px] flex flex-col justify-between">
+<div class="absolute -right-8 -bottom-8 w-40 h-40 rounded-full bg-primary-fixed/25 blur-xl pointer-events-none"></div>
+<div class="flex items-center justify-between relative z-10">
+<span class="px-2.5 py-0.5 rounded-full bg-on-primary/15 text-on-primary font-label-sm text-label-sm">PRIMARY DEBIT</span>
+<span class="material-symbols-outlined text-[24px] text-on-primary">contactless</span>
+</div>
+<div class="relative z-10 my-3">
+<p class="font-title-md text-title-md tracking-widest tabular-nums text-on-primary" id="card-num-1">•••• •••• •••• 4582</p>
+</div>
+<div class="flex items-end justify-between relative z-10">
+<div>
+<p class="font-label-sm text-label-sm text-on-primary/75">AVAILABLE</p>
+<p class="font-headline-sm text-headline-sm text-on-primary tabular-nums">$3,275.00</p>
+</div>
+<div class="text-right">
+<p class="font-label-sm text-label-sm text-on-primary/75">EXP / CVV</p>
+<p class="font-label-md text-label-md text-on-primary tabular-nums" id="card-cvv-1">09/29 · •••</p>
+</div>
+</div>
+</div>
+<!-- Card Controls & Limit -->
+<div class="md:col-span-6 space-y-4">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Emerald Checking Debit</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Physical Card · Chase Checking</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-primary-container/20 text-primary font-label-sm text-label-sm" id="card-status-1">ACTIVE</span>
+</div>
+<!-- Spending Limit Progress -->
+<div>
+<div class="flex justify-between font-body-sm text-body-sm mb-1.5">
+<span class="text-on-surface-variant">Monthly Spend Limit</span>
+<span class="text-on-surface tabular-nums">$1,725 / $5,000</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full rounded-full bg-gradient-to-r from-primary-container to-primary w-[35%]"></div>
+</div>
+</div>
+<!-- Action Toggles -->
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/30">
+<button class="inline-flex items-center gap-1.5 text-on-surface-variant hover:text-primary font-label-md text-label-md transition-colors" onclick="toggleReveal(1, '4532 8910 3341 4582', '09/29 · 418')" type="button">
+<span class="material-symbols-outlined text-[18px]" id="eye-icon-1">visibility</span>
+<span id="eye-text-1">Reveal Details</span>
+</button>
+<label class="inline-flex items-center gap-2 cursor-pointer">
+<span class="font-label-md text-label-md text-on-surface-variant">Freeze Card</span>
+<input class="sr-only peer" onchange="toggleFreeze(1, this)" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest rounded-full peer peer-checked:bg-error/70 relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:rounded-full after:bg-on-surface after:transition-all peer-checked:after:translate-x-5"></div>
+</label>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2: Violet-Indigo Rewards Credit Card -->
+<div class="glass-card rounded-[20px] p-5 transition-all duration-300" id="card-container-2">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+<!-- Visual Card -->
+<div class="md:col-span-6 relative rounded-[18px] p-5 bg-gradient-to-br from-secondary-container via-on-secondary-fixed-variant to-surface-container-high text-on-surface shadow-xl overflow-hidden min-h-[184px] flex flex-col justify-between">
+<div class="absolute -right-8 -bottom-8 w-40 h-40 rounded-full bg-secondary/20 blur-xl pointer-events-none"></div>
+<div class="flex items-center justify-between relative z-10">
+<span class="px-2.5 py-0.5 rounded-full bg-on-surface/15 text-on-surface font-label-sm text-label-sm">REWARDS CREDIT</span>
+<span class="material-symbols-outlined text-[24px] text-secondary">contactless</span>
+</div>
+<div class="relative z-10 my-3">
+<p class="font-title-md text-title-md tracking-widest tabular-nums text-on-surface" id="card-num-2">•••• •••• •••• 8914</p>
+</div>
+<div class="flex items-end justify-between relative z-10">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">BALANCE</p>
+<p class="font-headline-sm text-headline-sm text-on-surface tabular-nums">$3,580.00</p>
+</div>
+<div class="text-right">
+<p class="font-label-sm text-label-sm text-on-surface-variant">EXP / CVV</p>
+<p class="font-label-md text-label-md text-on-surface tabular-nums" id="card-cvv-2">11/28 · •••</p>
+</div>
+</div>
+</div>
+<!-- Card Controls & Limit -->
+<div class="md:col-span-6 space-y-4">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Sapphire Rewards</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Physical Card · 2.5% Cashback</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-secondary-container/40 text-secondary font-label-sm text-label-sm" id="card-status-2">ACTIVE</span>
+</div>
+<!-- Credit Limit Progress -->
+<div>
+<div class="flex justify-between font-body-sm text-body-sm mb-1.5">
+<span class="text-on-surface-variant">Credit Utilization</span>
+<span class="text-on-surface tabular-nums">$3,580 / $12,000</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full rounded-full bg-gradient-to-r from-secondary-container to-secondary w-[30%]"></div>
+</div>
+</div>
+<!-- Action Toggles -->
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/30">
+<button class="inline-flex items-center gap-1.5 text-on-surface-variant hover:text-secondary font-label-md text-label-md transition-colors" onclick="toggleReveal(2, '4916 5502 7781 8914', '11/28 · 902')" type="button">
+<span class="material-symbols-outlined text-[18px]" id="eye-icon-2">visibility</span>
+<span id="eye-text-2">Reveal Details</span>
+</button>
+<label class="inline-flex items-center gap-2 cursor-pointer">
+<span class="font-label-md text-label-md text-on-surface-variant">Freeze Card</span>
+<input class="sr-only peer" onchange="toggleFreeze(2, this)" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest rounded-full peer peer-checked:bg-error/70 relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:rounded-full after:bg-on-surface after:transition-all peer-checked:after:translate-x-5"></div>
+</label>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 3: Slate Savings Vault Card -->
+<div class="glass-card rounded-[20px] p-5 transition-all duration-300" id="card-container-3">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+<!-- Visual Card -->
+<div class="md:col-span-6 relative rounded-[18px] p-5 bg-gradient-to-br from-surface-container-highest via-surface-container to-surface-container-lowest border border-outline-variant/40 text-on-surface shadow-xl overflow-hidden min-h-[184px] flex flex-col justify-between">
+<div class="flex items-center justify-between relative z-10">
+<span class="px-2.5 py-0.5 rounded-full bg-on-surface/10 text-on-surface-variant font-label-sm text-label-sm">VIRTUAL VAULT</span>
+<span class="material-symbols-outlined text-[24px] text-on-surface-variant">shield_lock</span>
+</div>
+<div class="relative z-10 my-3">
+<p class="font-title-md text-title-md tracking-widest tabular-nums text-on-surface" id="card-num-3">•••• •••• •••• 3109</p>
+</div>
+<div class="flex items-end justify-between relative z-10">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">VAULT BALANCE</p>
+<p class="font-headline-sm text-headline-sm text-on-surface tabular-nums">$15,000.00</p>
+</div>
+<div class="text-right">
+<p class="font-label-sm text-label-sm text-on-surface-variant">EXP / CVV</p>
+<p class="font-label-md text-label-md text-on-surface tabular-nums" id="card-cvv-3">04/30 · •••</p>
+</div>
+</div>
+</div>
+<!-- Card Controls & Limit -->
+<div class="md:col-span-6 space-y-4">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Slate Savings Vault</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Virtual Card · Ally High-Yield</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-primary-container/20 text-primary font-label-sm text-label-sm" id="card-status-3">ACTIVE</span>
+</div>
+<!-- Savings Goal Progress -->
+<div>
+<div class="flex justify-between font-body-sm text-body-sm mb-1.5">
+<span class="text-on-surface-variant">Savings Goal Progress</span>
+<span class="text-on-surface tabular-nums">$15,000 / $20,000</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full rounded-full bg-gradient-to-r from-primary-container to-primary w-[75%]"></div>
+</div>
+</div>
+<!-- Action Toggles -->
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/30">
+<button class="inline-flex items-center gap-1.5 text-on-surface-variant hover:text-primary font-label-md text-label-md transition-colors" onclick="toggleReveal(3, '5280 1194 6620 3109', '04/30 · 771')" type="button">
+<span class="material-symbols-outlined text-[18px]" id="eye-icon-3">visibility</span>
+<span id="eye-text-3">Reveal Details</span>
+</button>
+<label class="inline-flex items-center gap-2 cursor-pointer">
+<span class="font-label-md text-label-md text-on-surface-variant">Freeze Card</span>
+<input class="sr-only peer" onchange="toggleFreeze(3, this)" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest rounded-full peer peer-checked:bg-error/70 relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:rounded-full after:bg-on-surface after:transition-all peer-checked:after:translate-x-5"></div>
+</label>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Connected Bank Accounts & Quick Transfer -->
+<div class="lg:col-span-5 space-y-5">
+<!-- Connected Bank Accounts -->
+<div class="glass-card rounded-[20px] p-5 space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Connected Bank Accounts</h2>
+<button class="font-label-md text-label-md text-primary hover:underline" type="button">+ Link Bank</button>
+</div>
+<div class="divide-y divide-outline-variant/30">
+<!-- Chase Checking -->
+<div class="py-3.5 first:pt-1 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary-container/20 border border-primary/25 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">account_balance</span>
+</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Chase Checking</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">•••• 4582 · Synced 2m ago</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-title-md text-title-md text-on-surface tabular-nums">$3,275.00</p>
+<span class="font-label-sm text-label-sm text-primary">Primary</span>
+</div>
+</div>
+<!-- Ally High-Yield Savings -->
+<div class="py-3.5 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-secondary-container/30 border border-secondary/25 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">savings</span>
+</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Ally High-Yield Savings</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">•••• 3109 · 4.25% APY</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-title-md text-title-md text-on-surface tabular-nums">$15,000.00</p>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Vault</span>
+</div>
+</div>
+<!-- Fidelity Brokerage -->
+<div class="py-3.5 last:pb-1 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-tertiary-container/20 border border-tertiary/25 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[20px]">trending_up</span>
+</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Fidelity Brokerage</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">•••• 9041 · +11.2% YTD</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-title-md text-title-md text-on-surface tabular-nums">$6,305.00</p>
+<span class="font-label-sm text-label-sm text-tertiary">Invested</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Transfer Widget -->
+<div class="glass-card rounded-[20px] p-5 space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Quick Transfer</h2>
+<span class="material-symbols-outlined text-[20px] text-primary">swap_horiz</span>
+</div>
+<form class="space-y-4" id="quick-transfer-form" onsubmit="handleTransfer(event)">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5" for="from-account">From Account</label>
+<select class="w-full rounded-[14px] bg-surface-container-lowest/80 border border-outline-variant/50 text-on-surface font-body-md text-body-md px-3.5 py-2.5 focus:border-primary focus:ring-1 focus:ring-primary" id="from-account">
+<option value="Chase Checking ($3,275.00)">Chase Checking ($3,275.00)</option>
+<option value="Ally High-Yield Savings ($15,000.00)">Ally High-Yield Savings ($15,000.00)</option>
+<option value="Fidelity Brokerage ($6,305.00)">Fidelity Brokerage ($6,305.00)</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5" for="to-account">To Account</label>
+<select class="w-full rounded-[14px] bg-surface-container-lowest/80 border border-outline-variant/50 text-on-surface font-body-md text-body-md px-3.5 py-2.5 focus:border-primary focus:ring-1 focus:ring-primary" id="to-account">
+<option value="Ally High-Yield Savings ($15,000.00)">Ally High-Yield Savings ($15,000.00)</option>
+<option value="Chase Checking ($3,275.00)">Chase Checking ($3,275.00)</option>
+<option value="Fidelity Brokerage ($6,305.00)">Fidelity Brokerage ($6,305.00)</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5" for="transfer-amount">Amount</label>
+<div class="relative">
+<span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-title-md text-title-md text-on-surface-variant">$</span>
+<input class="w-full rounded-[14px] bg-surface-container-lowest/80 border border-outline-variant/50 text-on-surface font-title-md text-title-md tabular-nums pl-8 pr-4 py-2.5 focus:border-primary focus:ring-1 focus:ring-primary" id="transfer-amount" min="1" placeholder="250.00" required="" step="0.01" type="number"/>
+</div>
+</div>
+<button class="w-full py-3 rounded-full bg-gradient-to-r from-primary-container to-primary text-on-primary font-label-lg text-label-lg font-semibold shadow-lg shadow-primary-container/20 hover:brightness-110 transition-all duration-200 active:scale-95" type="submit">
+                Transfer Funds
+              </button>
+<p class="hidden font-body-sm text-body-sm text-primary text-center pt-1" id="transfer-feedback"></p>
+</form>
+</div>
+</div>
+</section>
+</main>
+</div>
+<script>
+    const maskedData = {
+      1: { num: '•••• •••• •••• 4582', cvv: '09/29 · •••' },
+      2: { num: '•••• •••• •••• 8914', cvv: '11/28 · •••' },
+      3: { num: '•••• •••• •••• 3109', cvv: '04/30 · •••' }
+    };
+
+    const revealedState = { 1: false, 2: false, 3: false };
+
+    function toggleReveal(id, fullNum, fullCvv) {
+      revealedState[id] = !revealedState[id];
+      const numEl = document.getElementById(`card-num-${id}`);
+      const cvvEl = document.getElementById(`card-cvv-${id}`);
+      const eyeIcon = document.getElementById(`eye-icon-${id}`);
+      const eyeText = document.getElementById(`eye-text-${id}`);
+
+      if (revealedState[id]) {
+        numEl.textContent = fullNum;
+        cvvEl.textContent = fullCvv;
+        eyeIcon.textContent = 'visibility_off';
+        eyeText.textContent = 'Hide Details';
+      } else {
+        numEl.textContent = maskedData[id].num;
+        cvvEl.textContent = maskedData[id].cvv;
+        eyeIcon.textContent = 'visibility';
+        eyeText.textContent = 'Reveal Details';
+      }
+    }
+
+    function toggleFreeze(id, checkbox) {
+      const container = document.getElementById(`card-container-${id}`);
+      const statusEl = document.getElementById(`card-status-${id}`);
+
+      if (checkbox.checked) {
+        container.classList.add('opacity-70');
+        statusEl.textContent = 'FROZEN';
+        statusEl.className = 'px-2.5 py-1 rounded-full bg-error-container/60 text-error font-label-sm text-label-sm';
+      } else {
+        container.classList.remove('opacity-70');
+        statusEl.textContent = 'ACTIVE';
+        statusEl.className = id === 2
+          ? 'px-2.5 py-1 rounded-full bg-secondary-container/40 text-secondary font-label-sm text-label-sm'
+          : 'px-2.5 py-1 rounded-full bg-primary-container/20 text-primary font-label-sm text-label-sm';
+      }
+    }
+
+    function handleTransfer(event) {
+      event.preventDefault();
+      const amount = document.getElementById('transfer-amount').value;
+      const toAccount = document.getElementById('to-account').value.split(' (')[0];
+      const feedback = document.getElementById('transfer-feedback');
+
+      feedback.textContent = `Transferred $${parseFloat(amount).toFixed(2)} to ${toAccount}.`;
+      feedback.classList.remove('hidden');
+      event.target.reset();
+    }
+  </script>
+</body></html>

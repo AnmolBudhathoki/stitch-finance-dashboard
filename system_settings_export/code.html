@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>System Settings &amp; Export - Personal Finance</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed-variant": "#2f3aa3",
+            "on-surface-variant": "#bbcabf",
+            "inverse-on-surface": "#2a3040",
+            "outline": "#86948a",
+            "surface-tint": "#4edea3",
+            "surface-container-highest": "#2f3445",
+            "surface-dim": "#0d1322",
+            "tertiary-fixed-dim": "#f9bd22",
+            "on-primary-fixed-variant": "#005236",
+            "on-secondary-fixed": "#000767",
+            "on-error-container": "#ffdad6",
+            "inverse-surface": "#dde2f8",
+            "background": "#0d1322",
+            "inverse-primary": "#006c49",
+            "tertiary": "#f9bd22",
+            "on-tertiary-container": "#4a3500",
+            "error-container": "#93000a",
+            "secondary": "#bdc2ff",
+            "surface": "#0d1322",
+            "on-background": "#dde2f8",
+            "surface-container-low": "#151b2b",
+            "surface-container": "#191f2f",
+            "surface-variant": "#2f3445",
+            "primary-container": "#10b981",
+            "on-surface": "#dde2f8",
+            "surface-bright": "#33394a",
+            "secondary-fixed": "#e0e0ff",
+            "on-primary-container": "#00422b",
+            "on-tertiary": "#402d00",
+            "on-secondary-container": "#a8afff",
+            "surface-container-lowest": "#080e1d",
+            "on-secondary": "#131e8c",
+            "primary": "#4edea3",
+            "secondary-container": "#2f3aa3",
+            "outline-variant": "#3c4a42",
+            "tertiary-fixed": "#ffdf9f",
+            "on-primary-fixed": "#002113",
+            "surface-container-high": "#242a3a",
+            "on-primary": "#003824",
+            "tertiary-container": "#ce9a00",
+            "primary-fixed-dim": "#4edea3",
+            "secondary-fixed-dim": "#bdc2ff",
+            "primary-fixed": "#6ffbbe",
+            "on-tertiary-fixed-variant": "#5c4300",
+            "on-error": "#690005",
+            "on-tertiary-fixed": "#261a00",
+            "error": "#ffb4ab"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "gutter": "1.25rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "headline-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "label-lg": [
+              "Inter"
+            ],
+            "label-md": [
+              "Inter"
+            ],
+            "body-lg": [
+              "Inter"
+            ],
+            "label-sm": [
+              "Inter"
+            ],
+            "headline-sm": [
+              "Plus Jakarta Sans"
+            ],
+            "headline-md": [
+              "Plus Jakarta Sans"
+            ],
+            "display-lg-mobile": [
+              "Plus Jakarta Sans"
+            ],
+            "body-sm": [
+              "Inter"
+            ],
+            "body-md": [
+              "Inter"
+            ],
+            "display-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "title-md": [
+              "Plus Jakarta Sans"
+            ]
+          },
+          "fontSize": {
+            "headline-lg": [
+              "32px",
+              {
+                "lineHeight": "40px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "700"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "500"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "fontWeight": "500"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "14px",
+                "letterSpacing": "0.06em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-sm": [
+              "18px",
+              {
+                "lineHeight": "26px",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-md": [
+              "24px",
+              {
+                "lineHeight": "32px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "display-lg-mobile": [
+              "28px",
+              {
+                "lineHeight": "34px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "body-sm": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "fontWeight": "400"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ],
+            "display-lg": [
+              "36px",
+              {
+                "lineHeight": "44px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "title-md": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "600"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .glass-card {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen relative overflow-x-hidden selection:bg-primary/20 selection:text-primary">
+<!-- Atmospheric Ambient Glow Orbs -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+<div class="absolute -top-32 -left-24 w-96 h-96 rounded-full bg-primary-container/15 blur-3xl"></div>
+<div class="absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-secondary-container/20 blur-3xl"></div>
+<div class="absolute -bottom-32 left-1/3 w-96 h-96 rounded-full bg-primary/10 blur-3xl"></div>
+</div>
+<!-- Desktop Left 72px Vertical Navigation Rail (SideNavBar) -->
+<aside aria-label="Primary Navigation" class="hidden md:flex fixed left-0 top-0 h-screen w-[72px] z-50 flex-col items-center py-6 justify-between bg-surface-container/65 dark:bg-surface-container/65 backdrop-blur-md">
+<!-- Brand Logo Badge -->
+<a class="w-11 h-11 rounded-DEFAULT bg-surface-container-high/80 border border-outline-variant/40 flex items-center justify-center text-primary hover:bg-surface-container-highest transition-all duration-200 active:scale-95" href="#" title="Personal Finance - Workspace">
+<span class="material-symbols-outlined">bar_chart</span>
+</a>
+<!-- 6 Navigation Tabs -->
+<nav class="flex flex-col items-center gap-3">
+<a class="w-11 h-11 rounded-DEFAULT flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#" title="Dashboard Overview">
+<span class="material-symbols-outlined">home</span>
+</a>
+<a class="w-11 h-11 rounded-DEFAULT flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#" title="Accounts &amp; Cards">
+<span class="material-symbols-outlined">credit_card</span>
+</a>
+<a class="w-11 h-11 rounded-DEFAULT flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#" title="Analytics &amp; Reports">
+<span class="material-symbols-outlined">bar_chart</span>
+</a>
+<a class="w-11 h-11 rounded-DEFAULT flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#" title="Bills &amp; Calendar">
+<span class="material-symbols-outlined">calendar_month</span>
+</a>
+<a class="w-11 h-11 rounded-DEFAULT flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#" title="Savings &amp; Budget Goals">
+<span class="material-symbols-outlined">track_changes</span>
+</a>
+<!-- Active 6th Tab: System Settings & Export -->
+<a aria-current="page" class="w-11 h-11 rounded-DEFAULT flex items-center justify-center bg-gradient-to-br from-primary-container to-primary text-on-primary font-bold shadow-lg shadow-primary-container/25 active:scale-95 transition-all duration-200" href="#" title="System Settings &amp; Export">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+</a>
+</nav>
+<div class="w-8 h-1 rounded-full bg-outline-variant/40"></div>
+</aside>
+<!-- Mobile Bottom Navigation Bar -->
+<nav aria-label="Mobile Navigation" class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-surface-container/85 backdrop-blur-md px-4 py-2 flex items-center justify-around">
+<a class="p-2.5 rounded-DEFAULT text-on-surface-variant hover:text-on-surface transition-all duration-200" href="#" title="Dashboard Overview">
+<span class="material-symbols-outlined">home</span>
+</a>
+<a class="p-2.5 rounded-DEFAULT text-on-surface-variant hover:text-on-surface transition-all duration-200" href="#" title="Accounts &amp; Cards">
+<span class="material-symbols-outlined">credit_card</span>
+</a>
+<a class="p-2.5 rounded-DEFAULT text-on-surface-variant hover:text-on-surface transition-all duration-200" href="#" title="Analytics &amp; Reports">
+<span class="material-symbols-outlined">bar_chart</span>
+</a>
+<a class="p-2.5 rounded-DEFAULT text-on-surface-variant hover:text-on-surface transition-all duration-200" href="#" title="Bills &amp; Calendar">
+<span class="material-symbols-outlined">calendar_month</span>
+</a>
+<a class="p-2.5 rounded-DEFAULT text-on-surface-variant hover:text-on-surface transition-all duration-200" href="#" title="Savings &amp; Budget Goals">
+<span class="material-symbols-outlined">track_changes</span>
+</a>
+<a aria-current="page" class="p-2.5 rounded-DEFAULT bg-gradient-to-br from-primary-container to-primary text-on-primary font-bold" href="#" title="System Settings &amp; Export">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+</a>
+</nav>
+<!-- Main Content Shell -->
+<div class="relative z-10 md:pl-[72px] pb-24 md:pb-10 min-h-screen flex flex-col">
+<!-- Top Status Header Bar (TopNavBar) -->
+<header class="flex justify-between items-center w-full px-6 py-4 bg-transparent dark:bg-transparent">
+<!-- Left Ambient Status Indicators -->
+<div class="flex items-center gap-4 text-on-surface-variant font-label-md text-label-md">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-base">thermostat</span>
+<span>12°C</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-base">water_drop</span>
+<span>68%</span>
+</div>
+<div class="hidden sm:flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-base">wifi</span>
+<span>Online</span>
+</div>
+</div>
+<!-- Right Actions & Profile -->
+<div class="flex items-center gap-3">
+<button class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-primary-container to-primary text-on-primary font-label-lg text-label-lg font-semibold hover:opacity-95 active:scale-95 transition-all duration-200" type="button">
+<span>+ Add Transaction</span>
+</button>
+<button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface-container/75 border border-outline-variant/40 text-on-surface font-label-lg text-label-lg hover:bg-surface-container-high active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">calendar_today</span>
+<span>Nov 2026</span>
+<span class="material-symbols-outlined text-on-surface-variant text-lg">expand_more</span>
+</button>
+<button aria-label="Notifications" class="relative w-10 h-10 rounded-full bg-surface-container/75 border border-outline-variant/40 flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-primary"></span>
+</button>
+<img class="w-10 h-10 rounded-full object-cover border border-outline-variant/50" data-alt="A close-up studio portrait of Scarlett, a young professional woman with a warm, confident expression, set against a deep midnight navy and emerald ambient background. Soft rim lighting highlights her face, matching a sleek dark-mode glassmorphic personal finance web application aesthetic with clean geometric precision and calm, reassuring tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzZDcMeugcdCER7x_8Yu1-jDMmi4ahvE_HclrJIkCZXII4veapnYDIvF62zAibFG40nXDkOIQYe7-d7XiUwLXcjNp2xSB2IGGvyMos8qLxuDAvWqSP9spW7sg6guXE2PnzmIuVQDwWXJq-QEE-cuDJ3bn70A6MXLR38wyFNuetphpTAL7teyfX1pSPon3YUOrzX0yCklwjMINxUo--8DZH14wa0OnVApBULviJc7o"/>
+</div>
+</header>
+<!-- Main Dashboard Container -->
+<main class="w-full max-w-7xl mx-auto px-4 md:px-6 pt-2 flex-1">
+<!-- Page Header -->
+<div class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+<div>
+<p class="font-label-sm text-label-sm text-primary tracking-widest mb-1">PERSONAL FINANCE</p>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">System Settings &amp; Export</h1>
+</div>
+<div class="hidden items-center gap-2 px-4 py-2 rounded-full bg-primary-container/20 border border-primary/40 text-primary font-label-md text-label-md" id="save-toast">
+<span class="material-symbols-outlined text-base">check_circle</span>
+<span>Preferences saved</span>
+</div>
+</div>
+<!-- 2-Column Glassmorphic Settings Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+<!-- Left Column (6 cols) -->
+<div class="lg:col-span-6 flex flex-col gap-5">
+<!-- Profile Preferences Card -->
+<section class="glass-card bg-surface-container/65 border border-outline-variant/35 rounded-DEFAULT p-6">
+<div class="flex items-center justify-between mb-5">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-DEFAULT bg-primary-container/20 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined">person</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Profile Preferences</h2>
+</div>
+<button class="px-3.5 py-1.5 rounded-full bg-primary-container/20 border border-primary/30 text-primary font-label-md text-label-md hover:bg-primary-container/30 active:scale-95 transition-all duration-200" onclick="showSaveToast()" type="button">
+                Save Profile
+              </button>
+</div>
+<div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-5">
+<div class="relative group">
+<img class="w-16 h-16 rounded-full object-cover border-2 border-primary/40" data-alt="A modern, high-clarity studio portrait of Anmol, a digitally fluent young professional, illuminated by subtle emerald and cool indigo rim lighting against a deep midnight navy backdrop. The aesthetic is calm, minimalist, and refined, seamlessly matching a dark-mode glassmorphic personal finance interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB63E7C5pxcQJ8wgPne5UhX18s-GmoCCBuM3lwnOFCaJG6F7jJ6vnhaWqNi1B7Psuxy75uLbR3_uq6GxlpqR6t_Gt4182o2us0F5z7Mrj90eKMWxBEeAQwaMVQoRXKo-v-P8qS_2hreQ9I_I1yfl5jSWgBvgGSH9dfNpprDFPLm3UrmP4grnkRurzS2I8kC6T2F67vYMQhbtwbrnf0GXiQyWXVd6d-b6_4K80QimA0"/>
+<button aria-label="Change Avatar" class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-surface-container-highest border border-outline-variant/50 text-on-surface flex items-center justify-center hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-sm">photo_camera</span>
+</button>
+</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface" id="profile-display-name">Anmol</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Personal Workspace • Pro Member</p>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5" for="profile-name">Display Name</label>
+<input class="w-full px-3.5 py-2.5 rounded-DEFAULT bg-surface-container-lowest/70 border border-outline-variant/40 text-on-surface font-body-md text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" id="profile-name" oninput="document.getElementById('profile-display-name').textContent = this.value || 'Anmol'" type="text" value="Anmol"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5" for="profile-email">Email Address</label>
+<input class="w-full px-3.5 py-2.5 rounded-DEFAULT bg-surface-container-lowest/70 border border-outline-variant/40 text-on-surface font-body-md text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" id="profile-email" type="email" value="anmol@personalfinance.app"/>
+</div>
+</div>
+</section>
+<!-- Currency & Locale Selector Card -->
+<section class="glass-card bg-surface-container/65 border border-outline-variant/35 rounded-DEFAULT p-6">
+<div class="flex items-center gap-2.5 mb-4">
+<div class="w-9 h-9 rounded-DEFAULT bg-secondary-container/30 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Currency &amp; Locale</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Select your primary display currency</p>
+</div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="currency-selector">
+<button class="currency-btn active-currency flex flex-col items-start p-3.5 rounded-DEFAULT bg-primary-container/15 border border-primary/45 text-on-surface transition-all duration-200 active:scale-95" data-currency="USD" type="button">
+<span class="font-headline-sm text-headline-sm text-primary">$</span>
+<span class="font-label-lg text-label-lg mt-1">USD $</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">US Dollar</span>
+</button>
+<button class="currency-btn flex flex-col items-start p-3.5 rounded-DEFAULT bg-surface-container-low/70 border border-outline-variant/35 text-on-surface hover:bg-surface-container-high/60 transition-all duration-200 active:scale-95" data-currency="NPR" type="button">
+<span class="font-headline-sm text-headline-sm text-on-surface-variant">Rs.</span>
+<span class="font-label-lg text-label-lg mt-1">NPR Rs.</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Nepalese Rupee</span>
+</button>
+<button class="currency-btn flex flex-col items-start p-3.5 rounded-DEFAULT bg-surface-container-low/70 border border-outline-variant/35 text-on-surface hover:bg-surface-container-high/60 transition-all duration-200 active:scale-95" data-currency="EUR" type="button">
+<span class="font-headline-sm text-headline-sm text-on-surface-variant">€</span>
+<span class="font-label-lg text-label-lg mt-1">EUR €</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Euro</span>
+</button>
+<button class="currency-btn flex flex-col items-start p-3.5 rounded-DEFAULT bg-surface-container-low/70 border border-outline-variant/35 text-on-surface hover:bg-surface-container-high/60 transition-all duration-200 active:scale-95" data-currency="GBP" type="button">
+<span class="font-headline-sm text-headline-sm text-on-surface-variant">£</span>
+<span class="font-label-lg text-label-lg mt-1">GBP £</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">British Pound</span>
+</button>
+</div>
+</section>
+<!-- Notification Toggles Card -->
+<section class="glass-card bg-surface-container/65 border border-outline-variant/35 rounded-DEFAULT p-6">
+<div class="flex items-center gap-2.5 mb-5">
+<div class="w-9 h-9 rounded-DEFAULT bg-tertiary-container/20 text-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined">notifications_active</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Notification Toggles</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Manage real-time alerts and summaries</p>
+</div>
+</div>
+<div class="divide-y divide-outline-variant/25">
+<!-- Toggle 1 -->
+<div class="py-3.5 first:pt-0 flex items-center justify-between gap-4">
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Bill Reminders</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Notify 48 hours before recurring bills are due</p>
+</div>
+<button aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-primary-container transition-colors duration-200 focus:outline-none" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 mt-0.5 ml-0.5 transform rounded-full bg-on-primary transition duration-200"></span>
+</button>
+</div>
+<!-- Toggle 2 -->
+<div class="py-3.5 flex items-center justify-between gap-4">
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Budget Alerts</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Warn when category spending exceeds 85% of limit</p>
+</div>
+<button aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-primary-container transition-colors duration-200 focus:outline-none" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 mt-0.5 ml-0.5 transform rounded-full bg-on-primary transition duration-200"></span>
+</button>
+</div>
+<!-- Toggle 3 -->
+<div class="py-3.5 flex items-center justify-between gap-4">
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Weekly Digest</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Receive a Sunday summary of cash flow and savings</p>
+</div>
+<button aria-checked="false" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-surface-container-highest transition-colors duration-200 focus:outline-none" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="translate-x-0 pointer-events-none inline-block h-5 w-5 mt-0.5 ml-0.5 transform rounded-full bg-on-surface-variant transition duration-200"></span>
+</button>
+</div>
+<!-- Toggle 4 -->
+<div class="py-3.5 last:pb-0 flex items-center justify-between gap-4">
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Live Sync</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Automatically sync linked bank accounts in real time</p>
+</div>
+<button aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-primary-container transition-colors duration-200 focus:outline-none" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 mt-0.5 ml-0.5 transform rounded-full bg-on-primary transition duration-200"></span>
+</button>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column (6 cols) -->
+<div class="lg:col-span-6 flex flex-col gap-5">
+<!-- Custom Category Manager Card -->
+<section class="glass-card bg-surface-container/65 border border-outline-variant/35 rounded-DEFAULT p-6">
+<div class="flex items-center justify-between mb-5">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-DEFAULT bg-primary-container/20 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined">category</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Custom Category Manager</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Add, edit, and color-tag spending categories</p>
+</div>
+</div>
+</div>
+<!-- Add Category Inline Form -->
+<form class="flex flex-col sm:flex-row gap-2.5 mb-5" onsubmit="addCategory(event)">
+<input class="flex-1 px-3.5 py-2 rounded-DEFAULT bg-surface-container-lowest/70 border border-outline-variant/40 text-on-surface placeholder:text-on-surface-variant/60 font-body-md text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" id="new-category-name" placeholder="New category name..." type="text"/>
+<select aria-label="Category color tag" class="px-3.5 py-2 rounded-DEFAULT bg-surface-container-lowest/70 border border-outline-variant/40 text-on-surface font-body-md text-body-md focus:outline-none focus:border-primary" id="new-category-color">
+<option value="primary">Emerald Tag</option>
+<option value="secondary">Indigo Tag</option>
+<option value="tertiary">Amber Tag</option>
+<option value="error">Coral Tag</option>
+</select>
+<button class="px-4 py-2 rounded-DEFAULT bg-gradient-to-r from-primary-container to-primary text-on-primary font-label-lg text-label-lg font-semibold hover:opacity-95 active:scale-95 transition-all duration-200" type="submit">
+                Add
+              </button>
+</form>
+<!-- Category List -->
+<div class="space-y-2.5" id="category-list">
+<div class="flex items-center justify-between p-3 rounded-DEFAULT bg-surface-container-low/70 border border-outline-variant/25">
+<div class="flex items-center gap-3">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="font-label-lg text-label-lg text-on-surface">Shopping</span>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-container/20 text-primary font-label-sm text-label-sm">Emerald</span>
+</div>
+<div class="flex items-center gap-1">
+<button aria-label="Edit Shopping" class="p-1.5 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button aria-label="Delete Shopping" class="p-1.5 rounded-DEFAULT text-on-surface-variant hover:text-error hover:bg-surface-container-high transition-colors" onclick="this.closest('.flex.items-center.justify-between').remove()" type="button">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 rounded-DEFAULT bg-surface-container-low/70 border border-outline-variant/25">
+<div class="flex items-center gap-3">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="font-label-lg text-label-lg text-on-surface">Food &amp; Dining</span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container/30 text-secondary font-label-sm text-label-sm">Indigo</span>
+</div>
+<div class="flex items-center gap-1">
+<button aria-label="Edit Food &amp; Dining" class="p-1.5 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button aria-label="Delete Food &amp; Dining" class="p-1.5 rounded-DEFAULT text-on-surface-variant hover:text-error hover:bg-surface-container-high transition-colors" onclick="this.closest('.flex.items-center.justify-between').remove()" type="button">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 rounded-DEFAULT bg-surface-container-low/70 border border-outline-variant/25">
+<div class="flex items-center gap-3">
+<span class="w-3 h-3 rounded-full bg-tertiary"></span>
+<span class="font-label-lg text-label-lg text-on-surface">Transport</span>
+<span class="px-2.5 py-0.5 rounded-full bg-tertiary-container/25 text-tertiary font-label-sm text-label-sm">Amber</span>
+</div>
+<div class="flex items-center gap-1">
+<button aria-label="Edit Transport" class="p-1.5 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button aria-label="Delete Transport" class="p-1.5 rounded-DEFAULT text-on-surface-variant hover:text-error hover:bg-surface-container-high transition-colors" onclick="this.closest('.flex.items-center.justify-between').remove()" type="button">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 rounded-DEFAULT bg-surface-container-low/70 border border-outline-variant/25">
+<div class="flex items-center gap-3">
+<span class="w-3 h-3 rounded-full bg-error"></span>
+<span class="font-label-lg text-label-lg text-on-surface">Health</span>
+<span class="px-2.5 py-0.5 rounded-full bg-error-container/30 text-error font-label-sm text-label-sm">Coral</span>
+</div>
+<div class="flex items-center gap-1">
+<button aria-label="Edit Health" class="p-1.5 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button aria-label="Delete Health" class="p-1.5 rounded-DEFAULT text-on-surface-variant hover:text-error hover:bg-surface-container-high transition-colors" onclick="this.closest('.flex.items-center.justify-between').remove()" type="button">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Data Management & Backup Card -->
+<section class="glass-card bg-surface-container/65 border border-outline-variant/35 rounded-DEFAULT p-6">
+<div class="flex items-center gap-2.5 mb-5">
+<div class="w-9 h-9 rounded-DEFAULT bg-secondary-container/30 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined">cloud_download</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Data Management &amp; Backup</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Export financial records or restore from a backup</p>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<button class="flex items-center justify-between p-4 rounded-DEFAULT bg-surface-container-low/80 border border-outline-variant/35 hover:border-primary/45 hover:bg-surface-container-high/70 active:scale-95 transition-all duration-200 text-left" onclick="showSaveToast('CSV exported successfully')" type="button">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">table_view</span>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Export CSV</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Spreadsheet format</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-lg">download</span>
+</button>
+<button class="flex items-center justify-between p-4 rounded-DEFAULT bg-surface-container-low/80 border border-outline-variant/35 hover:border-secondary/45 hover:bg-surface-container-high/70 active:scale-95 transition-all duration-200 text-left" onclick="showSaveToast('JSON exported successfully')" type="button">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">data_object</span>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Export JSON</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Full data schema</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-lg">download</span>
+</button>
+<button class="flex items-center justify-between p-4 rounded-DEFAULT bg-surface-container-low/80 border border-outline-variant/35 hover:border-tertiary/45 hover:bg-surface-container-high/70 active:scale-95 transition-all duration-200 text-left" onclick="showSaveToast('PDF Report generated')" type="button">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary">picture_as_pdf</span>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Export PDF Report</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Monthly statement</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-lg">download</span>
+</button>
+<button class="flex items-center justify-between p-4 rounded-DEFAULT bg-primary-container/15 border border-primary/40 hover:bg-primary-container/25 active:scale-95 transition-all duration-200 text-left" onclick="showSaveToast('Backup file ready to import')" type="button">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">upload_file</span>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Import Backup</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Restore .json archive</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-lg">arrow_upward</span>
+</button>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+<script>
+    function showSaveToast(message) {
+      const toast = document.getElementById('save-toast');
+      if (!toast) return;
+      if (message) {
+        toast.querySelector('span:last-child').textContent = message;
+      } else {
+        toast.querySelector('span:last-child').textContent = 'Preferences saved';
+      }
+      toast.classList.remove('hidden');
+      toast.classList.add('inline-flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('inline-flex');
+      }, 2500);
+    }
+
+    function toggleSwitch(btn) {
+      const isChecked = btn.getAttribute('aria-checked') === 'true';
+      const knob = btn.querySelector('span');
+      if (isChecked) {
+        btn.setAttribute('aria-checked', 'false');
+        btn.classList.remove('bg-primary-container');
+        btn.classList.add('bg-surface-container-highest');
+        knob.classList.remove('translate-x-5', 'bg-on-primary');
+        knob.classList.add('translate-x-0', 'bg-on-surface-variant');
+      } else {
+        btn.setAttribute('aria-checked', 'true');
+        btn.classList.remove('bg-surface-container-highest');
+        btn.classList.add('bg-primary-container');
+        knob.classList.remove('translate-x-0', 'bg-on-surface-variant');
+        knob.classList.add('translate-x-5', 'bg-on-primary');
+      }
+      showSaveToast('Notification preference updated');
+    }
+
+    document.querySelectorAll('.currency-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.currency-btn').forEach(b => {
+          b.classList.remove('bg-primary-container/15', 'border-primary/45');
+          b.classList.add('bg-surface-container-low/70', 'border-outline-variant/35');
+          b.querySelector('span:first-child').classList.remove('text-primary');
+          b.querySelector('span:first-child').classList.add('text-on-surface-variant');
+        });
+        btn.classList.remove('bg-surface-container-low/70', 'border-outline-variant/35');
+        btn.classList.add('bg-primary-container/15', 'border-primary/45');
+        btn.querySelector('span:first-child').classList.remove('text-on-surface-variant');
+        btn.querySelector('span:first-child').classList.add('text-primary');
+        showSaveToast('Currency updated to ' + btn.dataset.currency);
+      });
+    });
+
+    function addCategory(e) {
+      e.preventDefault();
+      const input = document.getElementById('new-category-name');
+      const select = document.getElementById('new-category-color');
+      const name = input.value.trim();
+      if (!name) return;
+
+      const colorMap = {
+        primary: { dot: 'bg-primary', badge: 'bg-primary-container/20 text-primary', label: 'Emerald' },
+        secondary: { dot: 'bg-secondary', badge: 'bg-secondary-container/30 text-secondary', label: 'Indigo' },
+        tertiary: { dot: 'bg-tertiary', badge: 'bg-tertiary-container/25 text-tertiary', label: 'Amber' },
+        error: { dot: 'bg-error', badge: 'bg-error-container/30 text-error', label: 'Coral' }
+      };
+      const theme = colorMap[select.value] || colorMap.primary;
+
+      const row = document.createElement('div');
+      row.className = 'flex items-center justify-between p-3 rounded-DEFAULT bg-surface-container-low/70 border border-outline-variant/25';
+      row.innerHTML = `
+        <div class="flex items-center gap-3">
+          <span class="w-3 h-3 rounded-full ${theme.dot}"></span>
+          <span class="font-label-lg text-label-lg text-on-surface">${name}</span>
+          <span class="px-2.5 py-0.5 rounded-full ${theme.badge} font-label-sm text-label-sm">${theme.label}</span>
+        </div>
+        <div class="flex items-center gap-1">
+          <button type="button" aria-label="Edit ${name}" class="p-1.5 rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors">
+            <span class="material-symbols-outlined text-lg">edit</span>
+          </button>
+          <button type="button" onclick="this.closest('.flex.items-center.justify-between').remove()" aria-label="Delete ${name}" class="p-1.5 rounded-DEFAULT text-on-surface-variant hover:text-error hover:bg-surface-container-high transition-colors">
+            <span class="material-symbols-outlined text-lg">delete</span>
+          </button>
+        </div>
+      `;
+      document.getElementById('category-list').appendChild(row);
+      input.value = '';
+      showSaveToast('Category "' + name + '" added');
+    }
+  </script>
+</body></html>

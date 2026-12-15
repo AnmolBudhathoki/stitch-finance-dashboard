@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Personal Finance — Savings &amp; Budget Goals</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed-variant": "#2f3aa3",
+            "on-surface-variant": "#bbcabf",
+            "inverse-on-surface": "#2a3040",
+            "outline": "#86948a",
+            "surface-tint": "#4edea3",
+            "surface-container-highest": "#2f3445",
+            "surface-dim": "#0d1322",
+            "tertiary-fixed-dim": "#f9bd22",
+            "on-primary-fixed-variant": "#005236",
+            "on-secondary-fixed": "#000767",
+            "on-error-container": "#ffdad6",
+            "inverse-surface": "#dde2f8",
+            "background": "#0d1322",
+            "inverse-primary": "#006c49",
+            "tertiary": "#f9bd22",
+            "on-tertiary-container": "#4a3500",
+            "error-container": "#93000a",
+            "secondary": "#bdc2ff",
+            "surface": "#0d1322",
+            "on-background": "#dde2f8",
+            "surface-container-low": "#151b2b",
+            "surface-container": "#191f2f",
+            "surface-variant": "#2f3445",
+            "primary-container": "#10b981",
+            "on-surface": "#dde2f8",
+            "surface-bright": "#33394a",
+            "secondary-fixed": "#e0e0ff",
+            "on-primary-container": "#00422b",
+            "on-tertiary": "#402d00",
+            "on-secondary-container": "#a8afff",
+            "surface-container-lowest": "#080e1d",
+            "on-secondary": "#131e8c",
+            "primary": "#4edea3",
+            "secondary-container": "#2f3aa3",
+            "outline-variant": "#3c4a42",
+            "tertiary-fixed": "#ffdf9f",
+            "on-primary-fixed": "#002113",
+            "surface-container-high": "#242a3a",
+            "on-primary": "#003824",
+            "tertiary-container": "#ce9a00",
+            "primary-fixed-dim": "#4edea3",
+            "secondary-fixed-dim": "#bdc2ff",
+            "primary-fixed": "#6ffbbe",
+            "on-tertiary-fixed-variant": "#5c4300",
+            "on-error": "#690005",
+            "on-tertiary-fixed": "#261a00",
+            "error": "#ffb4ab"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "gutter": "1.25rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "title-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -5px;
+      background-color: #4edea3;
+      height: 16px;
+      width: 16px;
+      border-radius: 9999px;
+      border: 2px solid #0d1322;
+      box-shadow: 0 0 10px rgba(78, 222, 163, 0.45);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md min-h-screen antialiased selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+<!-- Ambient Background Glow Orbs -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+<div class="absolute -top-32 -left-24 w-96 h-96 rounded-full bg-primary-container/15 blur-3xl"></div>
+<div class="absolute top-1/3 right-0 w-[28rem] h-[28rem] rounded-full bg-secondary-container/20 blur-3xl"></div>
+<div class="absolute -bottom-32 left-1/3 w-96 h-96 rounded-full bg-primary/10 blur-3xl"></div>
+</div>
+<!-- Left 72px Vertical Navigation Rail (Desktop/Tablet) -->
+<aside class="hidden md:flex fixed left-0 top-0 h-screen w-[72px] z-50 flex-col items-center py-6 justify-between bg-surface-container/65 dark:bg-surface-container/65 backdrop-blur-md">
+<!-- Brand Logo Badge -->
+<a aria-label="Personal Finance App Logo Badge" class="w-11 h-11 rounded-[14px] bg-surface-container-high/80 border border-on-surface/10 flex items-center justify-center text-primary hover:bg-surface-container-high transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[24px]" data-icon="equalizer" style="font-variation-settings: 'FILL' 1;">equalizer</span>
+</a>
+<!-- 6 Navigation Tabs -->
+<nav aria-label="Primary Navigation" class="flex flex-col items-center gap-3">
+<a class="w-11 h-11 rounded-[14px] flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#" title="Dashboard Overview">
+<span class="material-symbols-outlined text-[22px]" data-icon="home">home</span>
+</a>
+<a class="w-11 h-11 rounded-[14px] flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#" title="Accounts &amp; Cards">
+<span class="material-symbols-outlined text-[22px]" data-icon="credit_card">credit_card</span>
+</a>
+<a class="w-11 h-11 rounded-[14px] flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#" title="Analytics &amp; Reports">
+<span class="material-symbols-outlined text-[22px]" data-icon="bar_chart">bar_chart</span>
+</a>
+<a class="w-11 h-11 rounded-[14px] flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#" title="Bills &amp; Calendar">
+<span class="material-symbols-outlined text-[22px]" data-icon="calendar_month">calendar_month</span>
+</a>
+<!-- 5th Icon: Savings & Budget Goals (Active) -->
+<a aria-current="page" class="w-11 h-11 rounded-[14px] flex items-center justify-center bg-gradient-to-br from-primary-container to-primary text-on-primary-fixed font-bold shadow-lg shadow-primary-container/30 active:scale-95 transition-all duration-200" href="#" title="Savings &amp; Budget Goals">
+<span class="material-symbols-outlined text-[22px]" data-icon="track_changes" style="font-variation-settings: 'FILL' 1;">track_changes</span>
+</a>
+<a class="w-11 h-11 rounded-[14px] flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#" title="System Settings &amp; Export">
+<span class="material-symbols-outlined text-[22px]" data-icon="settings">settings</span>
+</a>
+</nav>
+<div class="w-8 h-1 rounded-full bg-on-surface/10"></div>
+</aside>
+<!-- Mobile Bottom Navigation Bar -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-surface-container/85 backdrop-blur-md px-4 py-2 flex items-center justify-around">
+<a aria-label="Dashboard Overview" class="p-2 rounded-[14px] text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="home">home</span>
+</a>
+<a aria-label="Accounts &amp; Cards" class="p-2 rounded-[14px] text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="credit_card">credit_card</span>
+</a>
+<a aria-label="Analytics &amp; Reports" class="p-2 rounded-[14px] text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="bar_chart">bar_chart</span>
+</a>
+<a aria-current="page" aria-label="Savings &amp; Budget Goals" class="p-2.5 rounded-[14px] bg-gradient-to-br from-primary-container to-primary text-on-primary-fixed" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="track_changes" style="font-variation-settings: 'FILL' 1;">track_changes</span>
+</a>
+<a aria-label="System Settings &amp; Export" class="p-2 rounded-[14px] text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="settings">settings</span>
+</a>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="relative z-10 md:pl-[72px] pb-24 md:pb-10 min-h-screen flex flex-col">
+<!-- Top Status Header Bar -->
+<header class="flex justify-between items-center w-full px-4 md:px-6 py-4 bg-transparent dark:bg-transparent">
+<!-- Ambient Status Indicators -->
+<div class="flex items-center gap-4 md:gap-5 text-on-surface-variant font-label-md text-label-md">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant" data-icon="thermostat">thermostat</span>
+<span>12°C</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant" data-icon="water_drop">water_drop</span>
+<span>68%</span>
+</div>
+<div class="hidden sm:flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary" data-icon="wifi">wifi</span>
+<span class="text-on-surface">Online</span>
+</div>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-2.5 md:gap-3">
+<!-- Month Selector -->
+<button class="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface-container/75 backdrop-blur-md border border-on-surface/10 text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant" data-icon="calendar_today">calendar_today</span>
+<span>Nov 2026</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant" data-icon="expand_more">expand_more</span>
+</button>
+<!-- + Add Transaction Button -->
+<button class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-primary-container/20 border border-primary/30 text-primary font-label-md text-label-md hover:bg-primary-container/30 transition-all duration-200 active:scale-95" type="button">
+<span>+ Add Transaction</span>
+</button>
+<!-- Notification Bell -->
+<button aria-label="Notifications" class="relative w-9 h-9 rounded-full bg-surface-container/75 border border-on-surface/10 flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary"></span>
+</button>
+<!-- User Profile Avatar -->
+<div class="w-9 h-9 rounded-full overflow-hidden border border-on-surface/15 bg-surface-container-high shrink-0">
+<img class="w-full h-full object-cover" data-alt="A close-up studio portrait of a young woman named Scarlett with soft natural lighting, wearing modern minimalist attire against a deep midnight navy and teal atmospheric background, matching a sleek dark-mode glassmorphic personal finance web application aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHsA4hLoqMhZHplftUV2pVJGqe6JCf5Qvw7aIiY4Fapym9zYE-r9gAPVAqDhlVpAo3whiz7g2zCbsH3wG66llNdLAvX3OItw_fn4Rt1QCAQ4vr1H7FDG8Dn4xpp8a2rtdcICpAE_XZ9pihyqZWoUM_VflT5A3cn1dP6eMvc_LdzOGvOcmQRf4JWUT67oAi9M9-q9zNGkiOujMeUk3YWbqs3SyhcdagpWYcUOqz7X8"/>
+</div>
+</div>
+</header>
+<!-- Dashboard Canvas -->
+<main class="flex-1 px-4 md:px-6 max-w-[1440px] w-full mx-auto space-y-6">
+<!-- Page Header -->
+<section class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-1">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant tracking-widest mb-1">PERSONAL FINANCE</p>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Savings &amp; Budget Goals</h1>
+</div>
+<button class="self-start sm:self-auto flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-primary-container to-primary text-on-primary-fixed font-label-lg text-label-lg font-semibold shadow-lg shadow-primary-container/25 hover:brightness-110 transition-all duration-200 active:scale-95" type="button">
+<span>+ New Goal</span>
+</button>
+</section>
+<!-- Top Section: Savings Targets Grid -->
+<section aria-labelledby="savings-targets-heading" class="space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface" id="savings-targets-heading">Savings Targets</h2>
+<span class="font-label-md text-label-md text-on-surface-variant">3 Active Goals</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+<!-- Card 1: Emergency Fund -->
+<article class="rounded-[20px] bg-surface-container/65 backdrop-blur-md border border-on-surface/10 p-5 flex flex-col justify-between gap-5 hover:border-primary/30 transition-all duration-200" data-current="15000" data-goal-card="" data-target="20000">
+<div class="flex items-start justify-between gap-4">
+<div class="space-y-1.5">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-[12px] bg-primary-container/20 border border-primary/25 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]" data-icon="shield">shield</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">Emergency Fund</h3>
+</div>
+<p class="font-headline-md text-headline-md text-on-surface tabular-nums pt-1" data-amount-display="">$15,000</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant tabular-nums">of $20,000 target</p>
+</div>
+<!-- Circular Progress Ring -->
+<div class="relative w-20 h-20 shrink-0 flex items-center justify-center">
+<svg class="w-20 h-20 -rotate-90" viewbox="0 0 80 80">
+<circle cx="40" cy="40" fill="none" r="32" stroke="rgba(255,255,255,0.08)" stroke-width="8"></circle>
+<circle class="transition-all duration-500" cx="40" cy="40" data-ring-circle="" fill="none" r="32" stroke="#4edea3" stroke-dasharray="201.06" stroke-dashoffset="50.27" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<span class="absolute font-label-lg text-label-lg font-semibold text-on-surface tabular-nums" data-percent-display="">75%</span>
+</div>
+</div>
+<div class="flex items-center gap-2.5 pt-2 border-t border-on-surface/5">
+<button class="flex-1 py-2 px-3 rounded-full bg-surface-container-high/80 border border-on-surface/10 text-on-surface font-label-md text-label-md hover:bg-primary-container/20 hover:border-primary/30 hover:text-primary transition-all duration-200 active:scale-95" data-topup="100" type="button">
+                +$100
+              </button>
+<button class="flex-1 py-2 px-3 rounded-full bg-primary-container/20 border border-primary/30 text-primary font-label-md text-label-md hover:bg-primary-container/30 transition-all duration-200 active:scale-95" data-topup="500" type="button">
+                +$500
+              </button>
+</div>
+</article>
+<!-- Card 2: Japan Trip -->
+<article class="rounded-[20px] bg-surface-container/65 backdrop-blur-md border border-on-surface/10 p-5 flex flex-col justify-between gap-5 hover:border-primary/30 transition-all duration-200" data-current="3400" data-goal-card="" data-target="5000">
+<div class="flex items-start justify-between gap-4">
+<div class="space-y-1.5">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-[12px] bg-secondary-container/30 border border-secondary/25 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]" data-icon="flight_takeoff">flight_takeoff</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">Japan Trip</h3>
+</div>
+<p class="font-headline-md text-headline-md text-on-surface tabular-nums pt-1" data-amount-display="">$3,400</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant tabular-nums">of $5,000 target</p>
+</div>
+<!-- Circular Progress Ring -->
+<div class="relative w-20 h-20 shrink-0 flex items-center justify-center">
+<svg class="w-20 h-20 -rotate-90" viewbox="0 0 80 80">
+<circle cx="40" cy="40" fill="none" r="32" stroke="rgba(255,255,255,0.08)" stroke-width="8"></circle>
+<circle class="transition-all duration-500" cx="40" cy="40" data-ring-circle="" fill="none" r="32" stroke="#bdc2ff" stroke-dasharray="201.06" stroke-dashoffset="64.34" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<span class="absolute font-label-lg text-label-lg font-semibold text-on-surface tabular-nums" data-percent-display="">68%</span>
+</div>
+</div>
+<div class="flex items-center gap-2.5 pt-2 border-t border-on-surface/5">
+<button class="flex-1 py-2 px-3 rounded-full bg-surface-container-high/80 border border-on-surface/10 text-on-surface font-label-md text-label-md hover:bg-primary-container/20 hover:border-primary/30 hover:text-primary transition-all duration-200 active:scale-95" data-topup="100" type="button">
+                +$100
+              </button>
+<button class="flex-1 py-2 px-3 rounded-full bg-primary-container/20 border border-primary/30 text-primary font-label-md text-label-md hover:bg-primary-container/30 transition-all duration-200 active:scale-95" data-topup="500" type="button">
+                +$500
+              </button>
+</div>
+</article>
+<!-- Card 3: Home Down Payment -->
+<article class="rounded-[20px] bg-surface-container/65 backdrop-blur-md border border-on-surface/10 p-5 flex flex-col justify-between gap-5 hover:border-primary/30 transition-all duration-200 md:col-span-2 lg:col-span-1" data-current="28500" data-goal-card="" data-target="60000">
+<div class="flex items-start justify-between gap-4">
+<div class="space-y-1.5">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-[12px] bg-tertiary-container/25 border border-tertiary/30 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[20px]" data-icon="real_estate_agent">real_estate_agent</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">Home Down Payment</h3>
+</div>
+<p class="font-headline-md text-headline-md text-on-surface tabular-nums pt-1" data-amount-display="">$28,500</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant tabular-nums">of $60,000 target</p>
+</div>
+<!-- Circular Progress Ring -->
+<div class="relative w-20 h-20 shrink-0 flex items-center justify-center">
+<svg class="w-20 h-20 -rotate-90" viewbox="0 0 80 80">
+<circle cx="40" cy="40" fill="none" r="32" stroke="rgba(255,255,255,0.08)" stroke-width="8"></circle>
+<circle class="transition-all duration-500" cx="40" cy="40" data-ring-circle="" fill="none" r="32" stroke="#f9bd22" stroke-dasharray="201.06" stroke-dashoffset="105.56" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<span class="absolute font-label-lg text-label-lg font-semibold text-on-surface tabular-nums" data-percent-display="">47.5%</span>
+</div>
+</div>
+<div class="flex items-center gap-2.5 pt-2 border-t border-on-surface/5">
+<button class="flex-1 py-2 px-3 rounded-full bg-surface-container-high/80 border border-on-surface/10 text-on-surface font-label-md text-label-md hover:bg-primary-container/20 hover:border-primary/30 hover:text-primary transition-all duration-200 active:scale-95" data-topup="100" type="button">
+                +$100
+              </button>
+<button class="flex-1 py-2 px-3 rounded-full bg-primary-container/20 border border-primary/30 text-primary font-label-md text-label-md hover:bg-primary-container/30 transition-all duration-200 active:scale-95" data-topup="500" type="button">
+                +$500
+              </button>
+</div>
+</article>
+</div>
+</section>
+<!-- Bottom Section: Monthly Category Budget Limits -->
+<section aria-labelledby="budget-limits-heading" class="rounded-[20px] bg-surface-container/65 backdrop-blur-md border border-on-surface/10 p-5 md:p-6 space-y-5">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface" id="budget-limits-heading">Monthly Category Budget Limits</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Adjust monthly spending caps using the sliders below</p>
+</div>
+<span class="self-start sm:self-auto px-3 py-1 rounded-full bg-surface-container-high/80 border border-on-surface/10 font-label-md text-label-md text-on-surface-variant">
+            Nov 2026 Cycle
+          </span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+<!-- Category 1: Shopping ($1,280 / $1,500) -->
+<div class="p-4 rounded-[16px] bg-surface-container-low/70 border border-on-surface/10 space-y-3" data-budget-row="" data-spent="1280">
+<div class="flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-[12px] bg-primary-container/20 border border-primary/25 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]" data-icon="shopping_cart">shopping_cart</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Shopping</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant tabular-nums">
+<span class="text-on-surface font-medium">$1,280</span> / <span data-limit-display="">$1,500</span>
+</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-primary-container/20 text-primary font-label-md text-label-md tabular-nums" data-usage-badge="">85%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-on-surface/10 overflow-hidden">
+<div class="h-full rounded-full bg-gradient-to-r from-primary-container to-primary transition-all duration-300" data-progress-bar="" style="width: 85.3%"></div>
+</div>
+<div class="flex items-center justify-between gap-3 pt-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">LIMIT SLIDER</span>
+<input aria-label="Shopping monthly budget limit" class="w-44 sm:w-56" max="3000" min="500" step="50" type="range" value="1500"/>
+</div>
+</div>
+<!-- Category 2: Food & Dining ($740 / $900) -->
+<div class="p-4 rounded-[16px] bg-surface-container-low/70 border border-on-surface/10 space-y-3" data-budget-row="" data-spent="740">
+<div class="flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-[12px] bg-secondary-container/30 border border-secondary/25 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]" data-icon="restaurant">restaurant</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Food &amp; Dining</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant tabular-nums">
+<span class="text-on-surface font-medium">$740</span> / <span data-limit-display="">$900</span>
+</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-secondary-container/30 text-secondary font-label-md text-label-md tabular-nums" data-usage-badge="">82%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-on-surface/10 overflow-hidden">
+<div class="h-full rounded-full bg-secondary transition-all duration-300" data-progress-bar="" style="width: 82.2%"></div>
+</div>
+<div class="flex items-center justify-between gap-3 pt-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">LIMIT SLIDER</span>
+<input aria-label="Food &amp; Dining monthly budget limit" class="w-44 sm:w-56" max="2000" min="300" step="50" type="range" value="900"/>
+</div>
+</div>
+<!-- Category 3: Housing ($1,450 / $1,500) -->
+<div class="p-4 rounded-[16px] bg-surface-container-low/70 border border-on-surface/10 space-y-3" data-budget-row="" data-spent="1450">
+<div class="flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-[12px] bg-tertiary-container/25 border border-tertiary/30 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[20px]" data-icon="home">home</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Housing</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant tabular-nums">
+<span class="text-on-surface font-medium">$1,450</span> / <span data-limit-display="">$1,500</span>
+</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-tertiary-container/25 text-tertiary font-label-md text-label-md tabular-nums" data-usage-badge="">97%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-on-surface/10 overflow-hidden">
+<div class="h-full rounded-full bg-tertiary transition-all duration-300" data-progress-bar="" style="width: 96.7%"></div>
+</div>
+<div class="flex items-center justify-between gap-3 pt-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">LIMIT SLIDER</span>
+<input aria-label="Housing monthly budget limit" class="w-44 sm:w-56" max="3000" min="800" step="50" type="range" value="1500"/>
+</div>
+</div>
+<!-- Category 4: Transport ($320 / $450) -->
+<div class="p-4 rounded-[16px] bg-surface-container-low/70 border border-on-surface/10 space-y-3" data-budget-row="" data-spent="320">
+<div class="flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-[12px] bg-primary-container/20 border border-primary/25 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]" data-icon="directions_car">directions_car</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Transport</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant tabular-nums">
+<span class="text-on-surface font-medium">$320</span> / <span data-limit-display="">$450</span>
+</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-primary-container/20 text-primary font-label-md text-label-md tabular-nums" data-usage-badge="">71%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-on-surface/10 overflow-hidden">
+<div class="h-full rounded-full bg-gradient-to-r from-primary-container to-primary transition-all duration-300" data-progress-bar="" style="width: 71.1%"></div>
+</div>
+<div class="flex items-center justify-between gap-3 pt-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">LIMIT SLIDER</span>
+<input aria-label="Transport monthly budget limit" class="w-44 sm:w-56" max="1000" min="150" step="25" type="range" value="450"/>
+</div>
+</div>
+<!-- Category 5: Health ($210 / $350) -->
+<div class="p-4 rounded-[16px] bg-surface-container-low/70 border border-on-surface/10 space-y-3 lg:col-span-2" data-budget-row="" data-spent="210">
+<div class="flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-[12px] bg-secondary-container/30 border border-secondary/25 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]" data-icon="favorite">favorite</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Health</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant tabular-nums">
+<span class="text-on-surface font-medium">$210</span> / <span data-limit-display="">$350</span>
+</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-primary-container/20 text-primary font-label-md text-label-md tabular-nums" data-usage-badge="">60%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-on-surface/10 overflow-hidden">
+<div class="h-full rounded-full bg-gradient-to-r from-primary-container to-primary transition-all duration-300" data-progress-bar="" style="width: 60%"></div>
+</div>
+<div class="flex items-center justify-between gap-3 pt-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">LIMIT SLIDER</span>
+<input aria-label="Health monthly budget limit" class="w-44 sm:w-56" max="1000" min="100" step="25" type="range" value="350"/>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<script>
+    // Quick +$100 / +$500 top-up interactions for Savings Targets
+    const circumference = 2 * Math.PI * 32; // 201.06
+    document.querySelectorAll('[data-goal-card]').forEach((card) => {
+      const target = Number(card.dataset.target);
+      const amountDisplay = card.querySelector('[data-amount-display]');
+      const percentDisplay = card.querySelector('[data-percent-display]');
+      const ringCircle = card.querySelector('[data-ring-circle]');
+
+      card.querySelectorAll('[data-topup]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const add = Number(btn.dataset.topup);
+          const next = Math.min(target, Number(card.dataset.current) + add);
+          card.dataset.current = String(next);
+          const pct = (next / target) * 100;
+          const formattedPct = Number.isInteger(pct) ? `${pct}%` : `${pct.toFixed(1)}%`;
+
+          amountDisplay.textContent = `$${next.toLocaleString('en-US')}`;
+          percentDisplay.textContent = formattedPct;
+          ringCircle.style.strokeDashoffset = String(circumference * (1 - pct / 100));
+        });
+      });
+    });
+
+    // Editable limit sliders for Monthly Category Budget Limits
+    document.querySelectorAll('[data-budget-row]').forEach((row) => {
+      const spent = Number(row.dataset.spent);
+      const slider = row.querySelector('input[type="range"]');
+      const limitDisplay = row.querySelector('[data-limit-display]');
+      const progressBar = row.querySelector('[data-progress-bar]');
+      const usageBadge = row.querySelector('[data-usage-badge]');
+
+      slider.addEventListener('input', () => {
+        const limit = Number(slider.value);
+        const pct = Math.min(100, Math.round((spent / limit) * 100));
+        limitDisplay.textContent = `$${limit.toLocaleString('en-US')}`;
+        progressBar.style.width = `${pct}%`;
+        usageBadge.textContent = `${pct}%`;
+      });
+    });
+  </script>
+</body></html>
